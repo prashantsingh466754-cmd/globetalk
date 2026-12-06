@@ -1,0 +1,200 @@
+.discover-page {
+  min-height: 100vh;
+  background: #080d1b;
+  color: white;
+  padding: 25px;
+}
+
+.discover-header {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0 35px;
+}
+
+.discover-logo {
+  color: white;
+  font-size: 25px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.discover-logo span {
+  color: #818cf8;
+}
+
+.discover-tag {
+  color: #a5b4fc;
+  font-size: 13px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.discover-main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 35px 0;
+}
+
+.discover-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.discover-eyebrow {
+  color: #818cf8;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+.discover-heading h1 {
+  font-size: 42px;
+  margin: 12px 0;
+}
+
+.discover-heading p {
+  color: #aab4ca;
+  line-height: 1.6;
+}
+
+.discover-filters {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 35px;
+}
+
+.discover-filters button {
+  padding: 12px 25px;
+  border: 1px solid #34415b;
+  border-radius: 30px;
+  background: #11192d;
+  color: white;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.discover-filters button.active {
+  background: #6366f1;
+  border-color: #818cf8;
+}
+
+.discover-status {
+  text-align: center;
+  color: #aab4ca;
+  padding: 25px;
+}
+
+.discover-error {
+  color: #fca5a5;
+}
+
+.discover-empty {
+  text-align: center;
+  padding: 55px 20px;
+  background: #11192d;
+  border: 1px solid #27344d;
+  border-radius: 18px;
+}
+
+.discover-empty div {
+  font-size: 45px;
+}
+
+.discover-empty h2 {
+  margin: 15px 0 8px;
+}
+
+.discover-empty p {
+  color: #aab4ca;
+}
+
+.discover-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 22px;
+}
+
+.person-card {
+  padding: 25px;
+  background: #11192d;
+  border: 1px solid #27344d;
+  border-radius: 18px;
+  text-align: center;
+}
+
+.person-avatar {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 15px;
+  display: grid;
+  place-items: center;
+  background: #202d4b;
+  border-radius: 50%;
+  font-size: 30px;
+}
+
+.person-card h2 {
+  font-size: 21px;
+  margin: 8px 0;
+}
+
+.person-username {
+  color: #818cf8;
+  font-size: 14px;
+}
+
+.person-details {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: #cbd5e1;
+  font-size: 13px;
+  margin: 18px 0;
+}
+
+.person-bio {
+  color: #aab4ca;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 40px;
+}
+
+.person-level {
+  color: #fbbf24;
+  margin: 18px 0;
+  font-size: 14px;
+}
+
+.connect-button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 9px;
+  background: #34415b;
+  color: white;
+  font-weight: 700;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .discover-page {
+    padding: 16px;
+  }
+
+  .discover-heading h1 {
+    font-size: 32px;
+  }
+
+  .discover-filters {
+    gap: 8px;
+  }
+
+  .discover-filters button {
+    padding: 11px 18px;
+  }
+}
