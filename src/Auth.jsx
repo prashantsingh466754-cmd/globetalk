@@ -6,9 +6,13 @@ import { supabase } from "./supabaseClient";
 function Auth({ initialMode = "login", onBack }) {
   const [isLogin, setIsLogin] = useState(initialMode === "login");
   const [showProfile, setShowProfile] = useState(false);
-  const [isRecovery, setIsRecovery] = useState(
-    () => window.location.hash.includes("type=recovery")
-  );
+
+  const [isRecovery, setIsRecovery] = useState(() => {
+    return (
+      window.location.hash.includes("type=recovery") ||
+      window.location.search.includes("reset-password=true")
+    );
+  });
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -21,6 +25,7 @@ function Auth({ initialMode = "login", onBack }) {
     const { data } = supabase.auth.onAuthStateChange((event) => {
       if (event === "PASSWORD_RECOVERY") {
         setIsRecovery(true);
+        setIsLogin(true);
         setMessage("");
       }
     });
@@ -53,6 +58,7 @@ function Auth({ initialMode = "login", onBack }) {
         setIsLogin(true);
         setPassword("");
         setConfirmPassword("");
+
         window.history.replaceState(
           {},
           document.title,
@@ -121,7 +127,7 @@ function Auth({ initialMode = "login", onBack }) {
       const { error } = await supabase.auth.resetPasswordForEmail(
         email,
         {
-          redirectTo: window.location.origin,
+          redirectTo: `${window.location.origin}/?reset-password=true`,
         }
       );
 

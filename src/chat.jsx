@@ -17,8 +17,10 @@ function Chat({ friend, onBack }) {
 
     async function setupChat() {
       try {
-        const { data: { user }, error: userError } =
-          await supabase.auth.getUser();
+        const {
+          data: { user },
+          error: userError,
+        } = await supabase.auth.getUser();
 
         if (userError) throw userError;
         if (!user) throw new Error("Please log in again.");
@@ -35,6 +37,7 @@ function Chat({ friend, onBack }) {
           .order("created_at", { ascending: true });
 
         if (error) throw error;
+
         if (!active) return;
 
         setMessages(data || []);
@@ -81,9 +84,7 @@ function Chat({ friend, onBack }) {
 
     return () => {
       active = false;
-      if (channel) {
-        supabase.removeChannel(channel);
-      }
+      if (channel) supabase.removeChannel(channel);
     };
   }, [friend.id]);
 
@@ -101,12 +102,47 @@ function Chat({ friend, onBack }) {
     setMessage("");
 
     try {
+      const targetLanguage = friend.language || "English";
+
+      console.log("Receiver language:", friend.language);
+      console.log("Translation target:", targetLanguage);
+
+      const {
+        data: translation,
+        error: translationError,
+      } = await supabase.functions.invoke("translate-message", {
+        body: {
+          text: cleanText,
+          sourceLanguage: "auto",
+          targetLanguage,
+        },
+      });
+
+      if (translationError) {
+        console.error("Translation function error:", translationError);
+        throw new Error(
+          translationError.message || "Translation function failed."
+        );
+      }
+
+      console.log("Translation response:", translation);
+
+      if (!translation?.translatedText) {
+        throw new Error(
+          translation?.error || "Translation was not received."
+        );
+      }
+
       const { data, error } = await supabase
         .from("messages")
         .insert({
           sender_id: userId,
           receiver_id: friend.id,
           content: cleanText,
+          translated_content: translation.translatedText,
+          source_language: translation.sourceLanguage || "auto",
+          target_language: targetLanguage,
+          translation_status: "translated",
         })
         .select()
         .single();
@@ -122,7 +158,10 @@ function Chat({ friend, onBack }) {
 
       setText("");
     } catch (error) {
-      setMessage(error.message || "Message could not be sent.");
+      console.error("Message sending error:", error);
+      setMessage(
+        error.message || "Message could not be sent. Please try again."
+      );
     } finally {
       setSending(false);
     }
@@ -139,6 +178,7 @@ function Chat({ friend, onBack }) {
           <div className="chat-avatar">
             {friend.interest === "Gamer" ? "🎮" : "💻"}
           </div>
+
           <div>
             <h2>{friend.name}</h2>
             <p>@{friend.username}</p>
@@ -147,7 +187,9 @@ function Chat({ friend, onBack }) {
       </header>
 
       <main className="chat-messages">
-        {loading && <p className="chat-status">Loading messages...</p>}
+        {loading && (
+          <p className="chat-status">Loading messages...</p>
+        )}
 
         {!loading && messages.length === 0 && (
           <div className="chat-empty">
@@ -157,24 +199,37 @@ function Chat({ friend, onBack }) {
           </div>
         )}
 
-        {messages.map((item) => (
-          <div
-            key={item.id}
-            className={
-              item.sender_id === userId
-                ? "chat-message sent"
-                : "chat-message received"
-            }
-          >
-            <p>{item.content}</p>
-            <span>
-              {new Date(item.created_at).toLocaleTimeString([], {
-                hour: "2-digit",
-                minute: "2-digit",
-              })}
-            </span>
-          </div>
-        ))}
+        {messages.map((item) => {
+          const isSent = item.sender_id === userId;
+
+          const displayText = isSent
+            ? item.content
+            : item.translated_content || item.content;
+
+          return (
+            <div
+              key={item.id}
+              className={
+                isSent
+                  ? "chat-message sent"
+                  : "chat-message received"
+              }
+            >
+              <p>{displayText}</p>
+
+              {!isSent && item.translated_content && (
+                <small>AI Translated</small>
+              )}
+
+              <span>
+                {new Date(item.created_at).toLocaleTimeString([], {
+                  hour: "2-digit",
+                  minute: "2-digit",
+                })}
+              </span>
+            </div>
+          );
+        })}
 
         <div ref={bottomRef} />
       </main>
@@ -195,7 +250,7 @@ function Chat({ friend, onBack }) {
           type="submit"
           disabled={!text.trim() || sending || loading}
         >
-          {sending ? "Sending..." : "Send ➤"}
+          {sending ? "Translating..." : "Send ➤"}
         </button>
       </form>
     </div>

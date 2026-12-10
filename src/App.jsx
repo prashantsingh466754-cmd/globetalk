@@ -6,7 +6,14 @@ import Discover from "./Discover";
 import FriendRequests from "./FriendRequests";
 
 function App() {
-  const [showAuth, setShowAuth] = useState(false);
+  const [showAuth, setShowAuth] = useState(() => {
+    return (
+      window.location.hash.includes("type=recovery") ||
+      window.location.search.includes("reset-password=true") ||
+      window.location.search.includes("code=")
+    );
+  });
+
   const [authMode, setAuthMode] = useState("login");
   const [showDiscover, setShowDiscover] = useState(false);
   const [showRequests, setShowRequests] = useState(false);
@@ -28,7 +35,14 @@ function App() {
     return (
       <Auth
         initialMode={authMode}
-        onBack={() => setShowAuth(false)}
+        onBack={() => {
+          setShowAuth(false);
+          window.history.replaceState(
+            {},
+            document.title,
+            window.location.pathname
+          );
+        }}
       />
     );
   }
