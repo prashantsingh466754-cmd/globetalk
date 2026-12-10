@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import "./Discover.css";
 import { supabase } from "./supabaseClient";
-import Chat from "./chat";
+import Chat from "./Chat";
 
 function Discover() {
   const [profiles, setProfiles] = useState([]);
