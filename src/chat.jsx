@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { supabase } from "./supabaseClient";
-import "./Chat.css";
+import "./chat.css";
 
 function Chat({ friend, onBack }) {
   const [messages, setMessages] = useState([]);

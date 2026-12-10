@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import "./Auth.css";
-import Profile from "./Profile";
+import Profile from "./profile";
 import { supabase } from "./supabaseClient";
 
 function Auth({ initialMode = "login", onBack }) {
