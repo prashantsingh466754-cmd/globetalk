@@ -1,7 +1,7 @@
 import { useState } from "react";
 import "./App.css";
 import Auth from "./Auth";
-import SupabaseTest from "./SupabaseTest";
+import SupabaseTest from "./supabaseTest";
 import Discover from "./Discover";
 import FriendRequests from "./FriendRequests";
 
