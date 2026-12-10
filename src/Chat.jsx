@@ -37,7 +37,6 @@ function Chat({ friend, onBack }) {
           .order("created_at", { ascending: true });
 
         if (error) throw error;
-
         if (!active) return;
 
         setMessages(data || []);
@@ -104,8 +103,13 @@ function Chat({ friend, onBack }) {
     try {
       const targetLanguage = friend.language || "English";
 
-      console.log("Receiver language:", friend.language);
-      console.log("Translation target:", targetLanguage);
+      // Send the last 8 original messages as conversation context.
+      const conversationContext = messages
+        .slice(-8)
+        .map((item) => ({
+          speaker: item.sender_id === userId ? "me" : "friend",
+          text: item.content,
+        }));
 
       const {
         data: translation,
@@ -115,6 +119,7 @@ function Chat({ friend, onBack }) {
           text: cleanText,
           sourceLanguage: "auto",
           targetLanguage,
+          conversationContext,
         },
       });
 
@@ -124,8 +129,6 @@ function Chat({ friend, onBack }) {
           translationError.message || "Translation function failed."
         );
       }
-
-      console.log("Translation response:", translation);
 
       if (!translation?.translatedText) {
         throw new Error(
@@ -138,7 +141,11 @@ function Chat({ friend, onBack }) {
         .insert({
           sender_id: userId,
           receiver_id: friend.id,
+
+          // Always preserve the original message.
           content: cleanText,
+
+          // Store the translated message separately.
           translated_content: translation.translatedText,
           source_language: translation.sourceLanguage || "auto",
           target_language: targetLanguage,
@@ -258,4 +265,3 @@ function Chat({ friend, onBack }) {
 }
 
 export default Chat;
-
