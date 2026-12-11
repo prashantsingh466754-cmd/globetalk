@@ -101,16 +101,6 @@ function Chat({ friend, onBack }) {
     setMessage("");
 
     try {
-      const targetLanguage = friend.language || "English";
-
-      // Send the last 8 original messages as conversation context.
-      const conversationContext = messages
-        .slice(-8)
-        .map((item) => ({
-          speaker: item.sender_id === userId ? "me" : "friend",
-          text: item.content,
-        }));
-
       const {
         data: translation,
         error: translationError,
@@ -118,8 +108,7 @@ function Chat({ friend, onBack }) {
         body: {
           text: cleanText,
           sourceLanguage: "auto",
-          targetLanguage,
-          conversationContext,
+          receiverId: friend.id,
         },
       });
 
@@ -141,14 +130,10 @@ function Chat({ friend, onBack }) {
         .insert({
           sender_id: userId,
           receiver_id: friend.id,
-
-          // Always preserve the original message.
           content: cleanText,
-
-          // Store the translated message separately.
           translated_content: translation.translatedText,
           source_language: translation.sourceLanguage || "auto",
-          target_language: targetLanguage,
+          target_language: translation.targetLanguage,
           translation_status: "translated",
         })
         .select()
