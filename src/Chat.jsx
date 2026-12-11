@@ -62,9 +62,14 @@ function Chat({ friend, onBack }) {
 
               if (belongsToChat) {
                 setMessages((previous) => {
-                  if (previous.some((item) => item.id === newMessage.id)) {
+                  if (
+                    previous.some(
+                      (item) => item.id === newMessage.id
+                    )
+                  ) {
                     return previous;
                   }
+
                   return [...previous, newMessage];
                 });
               }
@@ -88,13 +93,16 @@ function Chat({ friend, onBack }) {
   }, [friend.id]);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+    bottomRef.current?.scrollIntoView({
+      behavior: "smooth",
+    });
   }, [messages]);
 
   async function sendMessage(e) {
     e.preventDefault();
 
     const cleanText = text.trim();
+
     if (!cleanText || !userId || sending) return;
 
     setSending(true);
@@ -113,15 +121,21 @@ function Chat({ friend, onBack }) {
       });
 
       if (translationError) {
-        console.error("Translation function error:", translationError);
+        console.error(
+          "Translation function error:",
+          translationError
+        );
+
         throw new Error(
-          translationError.message || "Translation function failed."
+          translationError.message ||
+            "Translation function failed."
         );
       }
 
       if (!translation?.translatedText) {
         throw new Error(
-          translation?.error || "Translation was not received."
+          translation?.error ||
+            "Translation was not received."
         );
       }
 
@@ -145,14 +159,17 @@ function Chat({ friend, onBack }) {
         if (previous.some((item) => item.id === data.id)) {
           return previous;
         }
+
         return [...previous, data];
       });
 
       setText("");
     } catch (error) {
       console.error("Message sending error:", error);
+
       setMessage(
-        error.message || "Message could not be sent. Please try again."
+        error.message ||
+          "Message could not be sent. Please try again."
       );
     } finally {
       setSending(false);
@@ -180,7 +197,9 @@ function Chat({ friend, onBack }) {
 
       <main className="chat-messages">
         {loading && (
-          <p className="chat-status">Loading messages...</p>
+          <p className="chat-status">
+            Loading messages...
+          </p>
         )}
 
         {!loading && messages.length === 0 && (
@@ -214,10 +233,13 @@ function Chat({ friend, onBack }) {
               )}
 
               <span>
-                {new Date(item.created_at).toLocaleTimeString([], {
-                  hour: "2-digit",
-                  minute: "2-digit",
-                })}
+                {new Date(item.created_at).toLocaleTimeString(
+                  [],
+                  {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  }
+                )}
               </span>
             </div>
           );
@@ -226,15 +248,23 @@ function Chat({ friend, onBack }) {
         <div ref={bottomRef} />
       </main>
 
-      {message && <p className="chat-error">{message}</p>}
+      {message && (
+        <p className="chat-error">{message}</p>
+      )}
 
-      <form className="chat-input-area" onSubmit={sendMessage}>
+      <form
+        className="chat-input-area"
+        onSubmit={sendMessage}
+      >
         <input
           type="text"
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder="Type your message..."
           maxLength={5000}
+          spellCheck={false}
+          autoCorrect="off"
+          autoCapitalize="sentences"
           disabled={sending || loading}
         />
 
