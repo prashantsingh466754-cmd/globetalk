@@ -1,16 +1,58 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./Profile.css";
 import { supabase } from "./supabaseClient";
 
-function Profile() {
+function Profile({ mode = "create", onBack }) {
   const [name, setName] = useState("");
   const [username, setUsername] = useState("");
   const [country, setCountry] = useState("");
-  const [language, setLanguage] = useState("Hindi");
+  const [language, setLanguage] = useState("Hinglish");
   const [interest, setInterest] = useState("Coder");
   const [bio, setBio] = useState("");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
+  const [pageLoading, setPageLoading] = useState(mode === "edit");
+
+  useEffect(() => {
+    if (mode === "edit") {
+      loadMyProfile();
+    }
+  }, [mode]);
+
+  async function loadMyProfile() {
+    setPageLoading(true);
+    setMessage("");
+
+    try {
+      const {
+        data: { user },
+        error: userError,
+      } = await supabase.auth.getUser();
+
+      if (userError || !user) {
+        throw new Error("Please log in again.");
+      }
+
+      const { data, error } = await supabase
+        .from("profiles")
+        .select("name, username, country, language, interest, bio")
+        .eq("id", user.id)
+        .single();
+
+      if (error) throw error;
+
+      setName(data.name || "");
+      setUsername(data.username || "");
+      setCountry(data.country || "");
+      setLanguage(data.language || "Hinglish");
+      setInterest(data.interest || "Coder");
+      setBio(data.bio || "");
+    } catch (error) {
+      setMessage(error.message || "Could not load your profile.");
+    } finally {
+      setPageLoading(false);
+    }
+  }
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -24,31 +66,54 @@ function Profile() {
     setLoading(true);
 
     try {
-      const { data: { user }, error: userError } =
-        await supabase.auth.getUser();
+      const {
+        data: { user },
+        error: userError,
+      } = await supabase.auth.getUser();
 
       if (userError || !user) {
         throw new Error("Please log in again.");
       }
 
-      const { error } = await supabase
-        .from("profiles")
-        .upsert(
-          {
-            id: user.id,
-            name: name.trim(),
-            username: username.trim().toLowerCase(),
-            country: country.trim(),
-            language,
-            interest,
-            bio: bio.trim(),
-          },
-          { onConflict: "id" }
-        );
+      const profileData = {
+        name: name.trim(),
+        username: username.trim().toLowerCase(),
+        country: country.trim(),
+        language,
+        interest,
+        bio: bio.trim(),
+      };
+
+      let error;
+
+      if (mode === "edit") {
+        const result = await supabase
+          .from("profiles")
+          .update(profileData)
+          .eq("id", user.id);
+
+        error = result.error;
+      } else {
+        const result = await supabase
+          .from("profiles")
+          .upsert(
+            {
+              id: user.id,
+              ...profileData,
+            },
+            { onConflict: "id" }
+          );
+
+        error = result.error;
+      }
 
       if (error) throw error;
 
-      setMessage("Your GlobeTalk profile has been saved successfully!");
+      setMessage(
+        mode === "edit"
+          ? "Your profile has been updated successfully!"
+          : "Your GlobeTalk profile has been saved successfully!"
+      );
     } catch (error) {
       setMessage(error.message || "Something went wrong.");
     } finally {
@@ -56,15 +121,33 @@ function Profile() {
     }
   };
 
+  if (pageLoading) {
+    return (
+      <div className="profile-page">
+        <div className="profile-card">
+          <p className="profile-status">Loading your profile...</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="profile-page">
       <div className="profile-card">
-        <div className="profile-logo">🌍 GlobeTalk<span>.</span></div>
+        <div className="profile-logo">
+          🌍 GlobeTalk<span>.</span>
+        </div>
+
         <div className="profile-icon">👤</div>
 
-        <h1>Complete Your Profile</h1>
+        <h1>
+          {mode === "edit" ? "Edit Your Profile" : "Complete Your Profile"}
+        </h1>
+
         <p className="profile-subtitle">
-          Tell the world a little about yourself.
+          {mode === "edit"
+            ? "Update your details and preferred chat language."
+            : "Tell the world a little about yourself."}
         </p>
 
         <form onSubmit={handleSubmit}>
@@ -99,16 +182,14 @@ function Profile() {
           </div>
 
           <div className="profile-field">
-            <label>Your Language</label>
+            <label>Preferred Chat Language</label>
             <select
               value={language}
               onChange={(e) => setLanguage(e.target.value)}
             >
-              <option value="Hindi">Hindi</option>
-              <option value="English">English</option>
-              <option value="Spanish">Spanish</option>
-              <option value="Japanese">Japanese</option>
-              <option value="French">French</option>
+              <option value="Hindi">🇮🇳 Hindi</option>
+              <option value="Hinglish">🇮🇳 Hinglish</option>
+              <option value="English">🇬🇧 English</option>
             </select>
           </div>
 
@@ -138,11 +219,34 @@ function Profile() {
             type="submit"
             disabled={loading}
           >
-            {loading ? "Saving..." : "Complete Profile →"}
+            {loading
+              ? "Saving..."
+              : mode === "edit"
+                ? "Save Changes →"
+                : "Complete Profile →"}
           </button>
 
           {message && (
             <p className="profile-message">{message}</p>
+          )}
+
+          {mode === "edit" && (
+            <button
+              type="button"
+              onClick={onBack}
+              style={{
+                width: "100%",
+                marginTop: "12px",
+                padding: "12px",
+                border: "1px solid #34415b",
+                borderRadius: "9px",
+                background: "#202d4b",
+                color: "white",
+                cursor: "pointer",
+              }}
+            >
+              ← Back to Discover
+            </button>
           )}
         </form>
       </div>

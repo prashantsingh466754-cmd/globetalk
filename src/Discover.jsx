@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import "./Discover.css";
 import { supabase } from "./supabaseClient";
 import Chat from "./Chat";
+import Profile from "./Profile";
 
 function Discover() {
   const [profiles, setProfiles] = useState([]);
@@ -13,6 +14,7 @@ function Discover() {
   const [acceptedFriends, setAcceptedFriends] = useState([]);
   const [incomingRequests, setIncomingRequests] = useState([]);
   const [selectedFriend, setSelectedFriend] = useState(null);
+  const [showMyProfile, setShowMyProfile] = useState(false);
 
   useEffect(() => {
     loadProfiles();
@@ -119,6 +121,15 @@ function Discover() {
     setMessage("Friend request sent successfully!");
   }
 
+  if (showMyProfile) {
+    return (
+      <Profile
+        mode="edit"
+        onBack={() => setShowMyProfile(false)}
+      />
+    );
+  }
+
   if (selectedFriend) {
     return (
       <Chat
@@ -132,7 +143,15 @@ function Discover() {
     <div className="discover-page">
       <header className="discover-header">
         <div className="discover-logo">🌍 GlobeTalk.</div>
+
         <div className="discover-tag">CONNECT WORLD</div>
+
+        <button
+          className="my-profile-button"
+          onClick={() => setShowMyProfile(true)}
+        >
+          👤 My Profile
+        </button>
       </header>
 
       <main className="discover-main">
@@ -183,6 +202,7 @@ function Discover() {
                 </div>
 
                 <h2>{person.name || "GlobeTalk User"}</h2>
+
                 <p className="person-username">
                   @{person.username || "user"}
                 </p>
