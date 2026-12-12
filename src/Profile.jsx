@@ -2,6 +2,14 @@ import { useEffect, useState } from "react";
 import "./Profile.css";
 import { supabase } from "./supabaseClient";
 
+function getLocalTimezone() {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+  } catch {
+    return "UTC";
+  }
+}
+
 function Profile({ mode = "create", onBack }) {
   const [name, setName] = useState("");
   const [username, setUsername] = useState("");
@@ -9,6 +17,8 @@ function Profile({ mode = "create", onBack }) {
   const [language, setLanguage] = useState("Hinglish");
   const [interest, setInterest] = useState("Coder");
   const [bio, setBio] = useState("");
+  const [timezone, setTimezone] = useState(getLocalTimezone());
+
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [pageLoading, setPageLoading] = useState(mode === "edit");
@@ -35,7 +45,9 @@ function Profile({ mode = "create", onBack }) {
 
       const { data, error } = await supabase
         .from("profiles")
-        .select("name, username, country, language, interest, bio")
+        .select(
+          "name, username, country, language, interest, bio, timezone"
+        )
         .eq("id", user.id)
         .single();
 
@@ -47,6 +59,7 @@ function Profile({ mode = "create", onBack }) {
       setLanguage(data.language || "Hinglish");
       setInterest(data.interest || "Coder");
       setBio(data.bio || "");
+      setTimezone(data.timezone || getLocalTimezone());
     } catch (error) {
       setMessage(error.message || "Could not load your profile.");
     } finally {
@@ -60,6 +73,11 @@ function Profile({ mode = "create", onBack }) {
 
     if (!name.trim() || !username.trim() || !country.trim()) {
       setMessage("Please fill in all required fields.");
+      return;
+    }
+
+    if (!timezone.trim()) {
+      setMessage("Please enter a valid timezone.");
       return;
     }
 
@@ -82,6 +100,7 @@ function Profile({ mode = "create", onBack }) {
         language,
         interest,
         bio: bio.trim(),
+        timezone: timezone.trim(),
       };
 
       let error;
@@ -125,7 +144,9 @@ function Profile({ mode = "create", onBack }) {
     return (
       <div className="profile-page">
         <div className="profile-card">
-          <p className="profile-status">Loading your profile...</p>
+          <p className="profile-status">
+            Loading your profile...
+          </p>
         </div>
       </div>
     );
@@ -141,7 +162,9 @@ function Profile({ mode = "create", onBack }) {
         <div className="profile-icon">👤</div>
 
         <h1>
-          {mode === "edit" ? "Edit Your Profile" : "Complete Your Profile"}
+          {mode === "edit"
+            ? "Edit Your Profile"
+            : "Complete Your Profile"}
         </h1>
 
         <p className="profile-subtitle">
@@ -189,7 +212,7 @@ function Profile({ mode = "create", onBack }) {
             >
               <option value="Hindi">🇮🇳 Hindi</option>
               <option value="Hinglish">🇮🇳 Hinglish</option>
-              <option value="English">🇬🇧 English</option>
+              <option value="English">🌍 English</option>
             </select>
           </div>
 
@@ -202,6 +225,19 @@ function Profile({ mode = "create", onBack }) {
               <option value="Gamer">Gamer 🎮</option>
               <option value="Coder">Coder 💻</option>
             </select>
+          </div>
+
+          <div className="profile-field">
+            <label>Your Timezone</label>
+            <input
+              value={timezone}
+              onChange={(e) => setTimezone(e.target.value)}
+              placeholder="Example: Asia/Kolkata"
+              required
+            />
+            <small>
+              Automatically detected. You can change it if needed.
+            </small>
           </div>
 
           <div className="profile-field">
