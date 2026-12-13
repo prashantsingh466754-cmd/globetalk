@@ -32,21 +32,21 @@ function App() {
   ];
 
   const countries = [
-    ["🇮🇳", "India"],
-    ["🇺🇸", "USA"],
-    ["🇫🇷", "France"],
-    ["🇯🇵", "Japan"],
-    ["🇷🇺", "Russia"],
-    ["🇨🇳", "China"],
-    ["🇩🇪", "Germany"],
-    ["🇨🇦", "Canada"],
-    ["🇧🇷", "Brazil"],
-    ["🇰🇷", "South Korea"],
-    ["🇦🇺", "Australia"],
-    ["🇦🇪", "UAE"],
-    ["🇸🇬", "Singapore"],
-    ["🇮🇹", "Italy"],
-    ["🇬🇧", "UK"],
+    { name: "India", code: "in" },
+    { name: "USA", code: "us" },
+    { name: "France", code: "fr" },
+    { name: "Japan", code: "jp" },
+    { name: "Russia", code: "ru" },
+    { name: "China", code: "cn" },
+    { name: "Germany", code: "de" },
+    { name: "Canada", code: "ca" },
+    { name: "Brazil", code: "br" },
+    { name: "South Korea", code: "kr" },
+    { name: "Australia", code: "au" },
+    { name: "UAE", code: "ae" },
+    { name: "Singapore", code: "sg" },
+    { name: "Italy", code: "it" },
+    { name: "UK", code: "gb" },
   ];
 
   if (showAuth) {
@@ -166,25 +166,28 @@ function App() {
           </div>
 
           <div className="hero-visual">
-            <div className="globe-circle globe-stage">
-              <div className="globe">🌍</div>
+            <div className="globe-stage">
+              <div className="globe-glow"></div>
 
-              <div className="orbit orbit-one"></div>
-              <div className="orbit orbit-two"></div>
+              <div className="earth-globe">
+                <div className="earth-surface">🌍</div>
+              </div>
 
-              <div className="country-orbit">
+              <div className="earth-orbit earth-orbit-one"></div>
+              <div className="earth-orbit earth-orbit-two"></div>
+
+              <div className="country-labels">
                 {countries.map((country, index) => (
                   <div
-                    className="country-orbit-item"
-                    key={country[1]}
-                    style={{
-                      "--angle": `${index * 24}deg`,
-                    }}
+                    className={`country-label country-position-${index + 1}`}
+                    key={country.code}
                   >
-                    <div className="country-pill">
-                      <span>{country[0]}</span>
-                      <span>{country[1]}</span>
-                    </div>
+                    <img
+                      src={`https://flagcdn.com/w40/${country.code}.png`}
+                      srcSet={`https://flagcdn.com/w80/${country.code}.png 2x`}
+                      alt={`${country.name} flag`}
+                    />
+                    <span>{country.name}</span>
                   </div>
                 ))}
               </div>
