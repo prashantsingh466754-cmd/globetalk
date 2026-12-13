@@ -31,6 +31,24 @@ function App() {
     },
   ];
 
+  const countries = [
+    ["🇮🇳", "India"],
+    ["🇺🇸", "USA"],
+    ["🇫🇷", "France"],
+    ["🇯🇵", "Japan"],
+    ["🇷🇺", "Russia"],
+    ["🇨🇳", "China"],
+    ["🇩🇪", "Germany"],
+    ["🇨🇦", "Canada"],
+    ["🇧🇷", "Brazil"],
+    ["🇰🇷", "South Korea"],
+    ["🇦🇺", "Australia"],
+    ["🇦🇪", "UAE"],
+    ["🇸🇬", "Singapore"],
+    ["🇮🇹", "Italy"],
+    ["🇬🇧", "UK"],
+  ];
+
   if (showAuth) {
     return (
       <Auth
@@ -148,13 +166,32 @@ function App() {
           </div>
 
           <div className="hero-visual">
-            <div className="globe-circle">
+            <div className="globe-circle globe-stage">
               <div className="globe">🌍</div>
+
               <div className="orbit orbit-one"></div>
               <div className="orbit orbit-two"></div>
-              <div className="floating-card card-india">🇮🇳 India</div>
-              <div className="floating-card card-japan">🇯🇵 Japan</div>
-              <div className="floating-card card-world">✨ One world</div>
+
+              <div className="country-orbit">
+                {countries.map((country, index) => (
+                  <div
+                    className="country-orbit-item"
+                    key={country[1]}
+                    style={{
+                      "--angle": `${index * 24}deg`,
+                    }}
+                  >
+                    <div className="country-pill">
+                      <span>{country[0]}</span>
+                      <span>{country[1]}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="floating-card card-world">
+                ✨ One world
+              </div>
             </div>
           </div>
         </section>
