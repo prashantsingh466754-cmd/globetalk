@@ -123,6 +123,8 @@ function App() {
       </nav>
 
       <main>
+        {/* HERO SECTION */}
+
         <section className="hero">
           <div className="hero-content">
             <div className="announcement">
@@ -130,15 +132,19 @@ function App() {
             </div>
 
             <h1>
-              One world.
+              One World.
               <br />
-              <span>Every language.</span>
+              <span>Every Language.</span>
             </h1>
 
             <p className="hero-description">
-              Meet gamers and coders from around the world.
-              Share your interests and chat freely. AI translates
-              your messages so language never comes between you.
+              Connect with gamers and coders worldwide.
+              <br />
+              Write in your language. They read in theirs.
+            </p>
+
+            <p className="hero-tagline">
+              🌍 Make a friend in another country in under 60 seconds.
             </p>
 
             <div className="hero-actions">
@@ -149,12 +155,8 @@ function App() {
                   setShowAuth(true);
                 }}
               >
-                Get started free <span>→</span>
+                Join Beta <span>→</span>
               </button>
-
-              <a className="secondary-btn" href="#how">
-                Explore how it works
-              </a>
             </div>
 
             <div className="language-info">
@@ -199,6 +201,66 @@ function App() {
           </div>
         </section>
 
+        {/* AI TRANSLATION DEMO */}
+
+        <section className="translation-demo" id="how">
+          <div className="demo-heading">
+            <span className="eyebrow">MEET ATLAS AI</span>
+            <h2>One message. Two languages.</h2>
+            <p>
+              See how GlobeTalk brings people closer,
+              no matter which language they speak.
+            </p>
+          </div>
+
+          <div className="demo-box">
+            <div className="demo-person">
+              <div className="demo-person-heading">
+                <span className="demo-avatar">🇮🇳</span>
+                <div>
+                  <h3>Aman</h3>
+                  <span>India · Original message</span>
+                </div>
+              </div>
+
+              <div className="demo-message">
+                Namaste dost! Tum kaun sa game khelte ho?
+              </div>
+              <span className="demo-language">HINGLISH</span>
+            </div>
+
+            <div className="atlas-connector">
+              <div className="atlas-line"></div>
+              <div className="atlas-icon">🤖</div>
+              <h3>Atlas AI</h3>
+              <p>Instant AI Translation</p>
+              <div className="atlas-line"></div>
+            </div>
+
+            <div className="demo-person">
+              <div className="demo-person-heading">
+                <span className="demo-avatar">🇺🇸</span>
+                <div>
+                  <h3>Mike</h3>
+                  <span>USA · Translated message</span>
+                </div>
+              </div>
+
+              <div className="demo-message translated-message">
+                Hello friend! What game do you play?
+              </div>
+              <span className="demo-language">ENGLISH</span>
+            </div>
+
+            <div className="demo-footer">
+              <span>✨</span>
+              Same meaning. Different languages.
+            </div>
+          </div>
+        </section>
+
+        {/* DISCOVER */}
+
         <section className="discover" id="discover">
           <div className="section-heading">
             <span className="eyebrow">YOUR WORLD AWAITS</span>
@@ -227,7 +289,7 @@ function App() {
           </div>
         </section>
 
-        <section className="how-section" id="how">
+        <section className="how-section">
           <span className="eyebrow">SIMPLE BY DESIGN</span>
           <h2>Talk naturally. Connect globally.</h2>
           <p>
@@ -245,7 +307,7 @@ function App() {
         <a className="logo" href="#">
           🌍 GlobeTalk<span>.</span>
         </a>
-        <p>Bringing the world closer, one conversation at a time.</p>
+        <p>GlobeTalk · Connect Without Limits</p>
         <small>© 2026 GlobeTalk. All rights reserved.</small>
       </footer>
     </div>
