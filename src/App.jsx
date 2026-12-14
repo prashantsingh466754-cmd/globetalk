@@ -18,6 +18,11 @@ function App() {
   const [showDiscover, setShowDiscover] = useState(false);
   const [showRequests, setShowRequests] = useState(false);
 
+  const openSignup = () => {
+    setAuthMode("signup");
+    setShowAuth(true);
+  };
+
   const interests = [
     {
       icon: "💻",
@@ -83,6 +88,7 @@ function App() {
         <div className="nav-links">
           <a href="#discover">Discover</a>
           <a href="#how">How it works</a>
+          <a href="#founding-explorer">Founders</a>
 
           <button
             className="login-btn"
@@ -110,13 +116,7 @@ function App() {
             Log in
           </button>
 
-          <button
-            className="signup-btn"
-            onClick={() => {
-              setAuthMode("signup");
-              setShowAuth(true);
-            }}
-          >
+          <button className="signup-btn" onClick={openSignup}>
             Sign up free
           </button>
         </div>
@@ -148,13 +148,7 @@ function App() {
             </p>
 
             <div className="hero-actions">
-              <button
-                className="primary-btn"
-                onClick={() => {
-                  setAuthMode("signup");
-                  setShowAuth(true);
-                }}
-              >
+              <button className="primary-btn" onClick={openSignup}>
                 Join Beta <span>→</span>
               </button>
             </div>
@@ -256,6 +250,149 @@ function App() {
               <span>✨</span>
               Same meaning. Different languages.
             </div>
+          </div>
+        </section>
+
+        {/* FOUNDING EXPLORER PROGRAM */}
+
+        <section className="founder-section" id="founding-explorer">
+          <div className="founder-heading">
+            <span className="eyebrow">BE PART OF HISTORY</span>
+
+            <h2>
+              ⭐ Founding Explorer
+              <br />
+              <span>Become a pioneer.</span>
+            </h2>
+
+            <p>
+              Join the first 100 explorers helping build a world
+              without language barriers.
+            </p>
+          </div>
+
+          <div className="founder-invitation">
+            <div className="founder-star">⭐</div>
+
+            <span className="founder-exclusive">
+              EXCLUSIVE FOUNDING PROGRAM
+            </span>
+
+            <h3>Only the first 100.</h3>
+
+            <p>
+              Be among the earliest members of GlobeTalk.
+              Get a special identity in our growing global community.
+            </p>
+
+            <div className="founder-limit">
+              <span>FOUNDING MEMBERS</span>
+              <strong>100</strong>
+              <small>Limited founding positions</small>
+            </div>
+
+            <button className="founder-join-btn" onClick={openSignup}>
+              Become a Founding Explorer →
+            </button>
+
+            <small className="founder-note">
+              Sign up to join the GlobeTalk community.
+            </small>
+          </div>
+
+          {/* MEMBERSHIP CARD PREVIEW */}
+
+          <div className="founder-card-section">
+            <div className="founder-card-heading">
+              <span className="eyebrow">YOUR EXCLUSIVE IDENTITY</span>
+              <h2>Founding Explorer Card</h2>
+              <p>A special membership identity for early explorers.</p>
+            </div>
+
+            <div className="founder-membership-card">
+              <div className="membership-card-top">
+                <span>🌍 GLOBETALK</span>
+                <strong>⭐ GOLD</strong>
+              </div>
+
+              <div className="membership-card-center">
+                <div className="membership-card-star">✦</div>
+                <h3>YOUR NAME</h3>
+                <span>FOUNDING EXPLORER</span>
+                <strong>MEMBER #---</strong>
+                <p>ONE OF GLOBETALK'S FIRST 100 MEMBERS</p>
+              </div>
+
+              <div className="membership-card-bottom">
+                <span>GLOBAL COMMUNITY</span>
+                <span>SINCE 2026</span>
+              </div>
+            </div>
+
+            <p className="membership-preview-note">
+              Illustrative card preview. Membership numbers will be
+              assigned after the real registration system is connected.
+            </p>
+          </div>
+
+          {/* HALL OF FAME */}
+
+          <div className="founder-hall">
+            <div className="founder-hall-heading">
+              <span className="eyebrow">CELEBRATING OUR PIONEERS</span>
+              <h2>🏛️ Hall of Fame</h2>
+              <p>
+                The people who helped GlobeTalk begin its journey.
+              </p>
+            </div>
+
+            <div className="hall-empty">
+              <div className="hall-empty-icon">🌍</div>
+              <h3>Your name could be here.</h3>
+              <p>
+                Our first explorers will appear here as members
+                officially join the program.
+              </p>
+              <button className="founder-secondary-btn" onClick={openSignup}>
+                Join the First Explorers →
+              </button>
+            </div>
+          </div>
+
+          {/* GLOBAL CHALLENGE */}
+
+          <div className="founder-challenge">
+            <div className="challenge-icon">🔥</div>
+            <span className="eyebrow">YOUR GLOBAL ADVENTURE</span>
+            <h2>Founding Explorer Challenge</h2>
+
+            <p>
+              Connect with people from 10 different countries
+              and explore the world through GlobeTalk.
+            </p>
+
+            <div className="challenge-rewards">
+              <h3>Potential rewards</h3>
+
+              <div className="challenge-reward-item">
+                <span>⭐</span>
+                <p>Founding Explorer Badge</p>
+              </div>
+
+              <div className="challenge-reward-item">
+                <span>🏛️</span>
+                <p>Hall of Fame Profile</p>
+              </div>
+
+              <div className="challenge-reward-item">
+                <span>🌍</span>
+                <p>World Passport Unlock</p>
+              </div>
+            </div>
+
+            <span className="challenge-coming-soon">
+              CHALLENGE TRACKING · COMING SOON
+            </span>
           </div>
         </section>
 
