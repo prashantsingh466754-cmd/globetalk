@@ -54,6 +54,7 @@
 
 .chat-messages {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -93,6 +94,20 @@
 .chat-message p {
   margin: 0 0 7px;
   line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.chat-message small {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.chat-translation-status {
+  font-size: 13px;
+  opacity: 0.75;
+  font-style: italic;
 }
 
 .chat-message span {
@@ -122,15 +137,20 @@
 
 .chat-input-area {
   display: flex;
+  align-items: flex-end;
   gap: 10px;
   padding: 16px max(18px, calc((100% - 750px) / 2));
   background: #11192d;
   border-top: 1px solid #27344d;
 }
 
-.chat-input-area input {
+.chat-input-area textarea {
   flex: 1;
   min-width: 0;
+  min-height: 48px;
+  max-height: 40vh;
+  resize: none;
+  overflow-y: auto;
   padding: 14px;
   border: 1px solid #34415b;
   border-radius: 10px;
@@ -138,9 +158,16 @@
   background: #080d1b;
   color: white;
   font-size: 15px;
+  font-family: inherit;
+  line-height: 1.5;
+}
+
+.chat-input-area textarea:focus {
+  border-color: #6366f1;
 }
 
 .chat-input-area button {
+  min-height: 48px;
   padding: 0 22px;
   border: none;
   border-radius: 10px;
@@ -167,6 +194,7 @@
 
   .chat-input-area {
     padding: 12px;
+    gap: 8px;
   }
 
   .chat-input-area button {

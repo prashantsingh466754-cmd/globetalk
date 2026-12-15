@@ -11,6 +11,16 @@ function Chat({ friend, onBack }) {
   const [userId, setUserId] = useState(null);
 
   const bottomRef = useRef(null);
+  const inputRef = useRef(null);
+
+  function handleTextChange(e) {
+    setText(e.target.value);
+
+    const textarea = e.target;
+    textarea.style.height = "auto";
+    textarea.style.height =
+      `${Math.min(textarea.scrollHeight, window.innerHeight * 0.4)}px`;
+  }
 
   useEffect(() => {
     let channel;
@@ -142,7 +152,6 @@ function Chat({ friend, onBack }) {
     setMessage("");
 
     try {
-      // Save the original message immediately.
       const { data, error } = await supabase
         .from("messages")
         .insert({
@@ -159,7 +168,6 @@ function Chat({ friend, onBack }) {
 
       if (error) throw error;
 
-      // Show the message immediately.
       setMessages((previous) => {
         if (previous.some((item) => item.id === data.id)) {
           return previous;
@@ -168,13 +176,14 @@ function Chat({ friend, onBack }) {
         return [...previous, data];
       });
 
-      // Clear the input immediately.
       setText("");
 
-      // Release the send button before translation finishes.
+      if (inputRef.current) {
+        inputRef.current.style.height = "auto";
+      }
+
       setSending(false);
 
-      // Run translation separately in the background.
       void (async () => {
         try {
           const {
@@ -199,10 +208,7 @@ function Chat({ friend, onBack }) {
             );
           }
 
-          console.log(
-            "Translation completed:",
-            data.id
-          );
+          console.log("Translation completed:", data.id);
         } catch (error) {
           console.error(
             "Background translation error:",
@@ -235,9 +241,7 @@ function Chat({ friend, onBack }) {
 
         <div>
           <h3>
-            {friend.username ||
-              friend.name ||
-              "Chat"}
+            {friend.username || friend.name || "Chat"}
           </h3>
         </div>
       </header>
@@ -254,9 +258,28 @@ function Chat({ friend, onBack }) {
           messages.map((item) => {
             const isSent = item.sender_id === userId;
 
+            const isTranslated =
+              item.translation_status === "translated" &&
+              Boolean(item.translated_content);
+
+            if (!isSent && !isTranslated) {
+              return (
+                <div
+                  key={item.id}
+                  className="chat-message received"
+                >
+                  <p className="chat-translation-status">
+                    {item.translation_status === "failed"
+                      ? "Translation unavailable"
+                      : "Translating..."}
+                  </p>
+                </div>
+              );
+            }
+
             const displayText = isSent
               ? item.content
-              : item.translated_content || item.content;
+              : item.translated_content;
 
             return (
               <div
@@ -269,25 +292,28 @@ function Chat({ friend, onBack }) {
               >
                 <p>{displayText}</p>
 
-                {!isSent && item.translated_content && (
+                {!isSent && (
                   <small>AI Translated</small>
                 )}
 
-                {item.translation_status === "pending" && (
-                  <small>Translating...</small>
-                )}
+                {isSent &&
+                  item.translation_status === "pending" && (
+                    <small>Translating...</small>
+                  )}
 
-                {item.translation_status === "failed" && (
-                  <small>Translation unavailable</small>
-                )}
+                {isSent &&
+                  item.translation_status === "failed" && (
+                    <small>Translation unavailable</small>
+                  )}
 
                 <span>
-                  {new Date(
-                    item.created_at
-                  ).toLocaleTimeString([], {
-                    hour: "2-digit",
-                    minute: "2-digit",
-                  })}
+                  {new Date(item.created_at).toLocaleTimeString(
+                    [],
+                    {
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    }
+                  )}
                 </span>
               </div>
             );
@@ -305,12 +331,13 @@ function Chat({ friend, onBack }) {
         className="chat-input-area"
         onSubmit={sendMessage}
       >
-        <input
-          type="text"
+        <textarea
+          ref={inputRef}
           value={text}
-          onChange={(e) => setText(e.target.value)}
+          onChange={handleTextChange}
           placeholder="Type your message..."
           maxLength={5000}
+          rows={1}
           spellCheck={false}
           autoCorrect="off"
           autoCapitalize="sentences"
