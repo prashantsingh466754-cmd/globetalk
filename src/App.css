@@ -1405,3 +1405,77 @@ footer small {
     transition: none;
   }
 }
+/* =====================================
+   GLOBETALK MOBILE NAVIGATION IMPROVED
+===================================== */
+
+@media (max-width: 750px) {
+  .navbar {
+    display: flex;
+    flex-wrap: wrap !important;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 15px 14px;
+  }
+
+  .navbar > .logo {
+    order: 1;
+    font-size: 19px;
+  }
+
+  .navbar > .nav-actions {
+    order: 2;
+    margin-left: auto;
+    gap: 6px;
+  }
+
+  .navbar > .nav-links {
+    order: 3;
+    display: flex !important;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: 8px;
+    padding: 10px 0 8px;
+    scrollbar-width: thin;
+    scrollbar-color: #536da8 transparent;
+  }
+
+  .nav-links a,
+  .nav-links button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: 12px;
+    padding: 9px 12px;
+  }
+
+  .nav-actions button {
+    white-space: nowrap;
+    padding: 9px 10px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 380px) {
+  .navbar {
+    padding: 13px 9px;
+  }
+
+  .navbar > .logo {
+    font-size: 17px;
+  }
+
+  .nav-actions button {
+    padding: 8px 8px;
+    font-size: 10px;
+  }
+
+  .nav-links a,
+  .nav-links button {
+    font-size: 11px;
+    padding: 8px 10px;
+  }
+}
+
