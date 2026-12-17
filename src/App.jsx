@@ -25,6 +25,11 @@ function App() {
 
   const interests = [
     {
+      icon: "🎓",
+      name: "Students",
+      count: "Connect with students worldwide",
+    },
+    {
       icon: "💻",
       name: "Coders",
       count: "Connect with coders worldwide",
@@ -138,7 +143,7 @@ function App() {
             </h1>
 
             <p className="hero-description">
-              Connect with gamers and coders worldwide.
+              Connect with students, gamers and coders worldwide.
               <br />
               Write in your language. They read in theirs.
             </p>
@@ -258,87 +263,60 @@ function App() {
         <section className="founder-section" id="founding-explorer">
           <div className="founder-heading">
             <span className="eyebrow">BE PART OF HISTORY</span>
-
-            <h2>
-              ⭐ Founding Explorer
-              <br />
-              <span>Become a pioneer.</span>
-            </h2>
-
+            <h2>⭐ Founding Explorer</h2>
+            <p>Become a pioneer.</p>
             <p>
               Join the first 100 explorers helping build a world
               without language barriers.
             </p>
           </div>
 
-          <div className="founder-invitation">
-            <div className="founder-star">⭐</div>
+          <div className="founder-content">
+            <div className="founder-info">
+              <span className="eyebrow">
+                ⭐ EXCLUSIVE FOUNDING PROGRAM
+              </span>
+              <h2>Only the first 100.</h2>
+              <p>
+                Be among the earliest members of GlobeTalk.
+                Get a special identity in our growing global community.
+              </p>
 
-            <span className="founder-exclusive">
-              EXCLUSIVE FOUNDING PROGRAM
-            </span>
-
-            <h3>Only the first 100.</h3>
-
-            <p>
-              Be among the earliest members of GlobeTalk.
-              Get a special identity in our growing global community.
-            </p>
-
-            <div className="founder-limit">
-              <span>FOUNDING MEMBERS</span>
-              <strong>100</strong>
-              <small>Limited founding positions</small>
-            </div>
-
-            <button className="founder-join-btn" onClick={openSignup}>
-              Become a Founding Explorer →
-            </button>
-
-            <small className="founder-note">
-              Sign up to join the GlobeTalk community.
-            </small>
-          </div>
-
-          {/* MEMBERSHIP CARD PREVIEW */}
-
-          <div className="founder-card-section">
-            <div className="founder-card-heading">
-              <span className="eyebrow">YOUR EXCLUSIVE IDENTITY</span>
-              <h2>Founding Explorer Card</h2>
-              <p>A special membership identity for early explorers.</p>
-            </div>
-
-            <div className="founder-membership-card">
-              <div className="membership-card-top">
-                <span>🌍 GLOBETALK</span>
-                <strong>⭐ GOLD</strong>
+              <div className="founder-count">
+                <strong>100</strong>
+                <span>FOUNDING MEMBERS</span>
+                <p>Limited founding positions</p>
               </div>
 
-              <div className="membership-card-center">
-                <div className="membership-card-star">✦</div>
-                <h3>YOUR NAME</h3>
-                <span>FOUNDING EXPLORER</span>
-                <strong>MEMBER #---</strong>
-                <p>ONE OF GLOBETALK'S FIRST 100 MEMBERS</p>
-              </div>
-
-              <div className="membership-card-bottom">
-                <span>GLOBAL COMMUNITY</span>
-                <span>SINCE 2026</span>
-              </div>
+              <button className="primary-btn" onClick={openSignup}>
+                Become a Founding Explorer →
+              </button>
             </div>
 
-            <p className="membership-preview-note">
-              Illustrative card preview. Membership numbers will be
-              assigned after the real registration system is connected.
-            </p>
+            <div className="founder-card">
+              <span>🌍 GLOBETALK</span>
+              <h2>⭐ GOLD</h2>
+              <div className="founder-star">✦</div>
+              <h3>YOUR NAME</h3>
+              <p>FOUNDING EXPLORER</p>
+              <strong>MEMBER #---</strong>
+              <small>
+                ONE OF GLOBETALK'S FIRST 100 MEMBERS
+              </small>
+              <div className="founder-card-footer">
+                GLOBAL COMMUNITY · SINCE 2026
+              </div>
+              <small>
+                Illustrative card preview. Membership numbers will be
+                assigned after the real registration system is connected.
+              </small>
+            </div>
           </div>
 
           {/* HALL OF FAME */}
 
-          <div className="founder-hall">
-            <div className="founder-hall-heading">
+          <div className="hall-section">
+            <div className="hall-heading">
               <span className="eyebrow">CELEBRATING OUR PIONEERS</span>
               <h2>🏛️ Hall of Fame</h2>
               <p>
@@ -353,7 +331,10 @@ function App() {
                 Our first explorers will appear here as members
                 officially join the program.
               </p>
-              <button className="founder-secondary-btn" onClick={openSignup}>
+              <button
+                className="founder-secondary-btn"
+                onClick={openSignup}
+              >
                 Join the First Explorers →
               </button>
             </div>
@@ -402,7 +383,10 @@ function App() {
           <div className="section-heading">
             <span className="eyebrow">YOUR WORLD AWAITS</span>
             <h2>Find your people.</h2>
-            <p>Connect with people who love what you love.</p>
+            <p>
+              Connect with students, gamers and coders from around
+              the world.
+            </p>
           </div>
 
           <div className="interest-grid">
@@ -426,6 +410,8 @@ function App() {
           </div>
         </section>
 
+        {/* HOW IT WORKS */}
+
         <section className="how-section">
           <span className="eyebrow">SIMPLE BY DESIGN</span>
           <h2>Talk naturally. Connect globally.</h2>
@@ -434,6 +420,8 @@ function App() {
             Their reply comes back in Hindi.
           </p>
         </section>
+
+        {/* SUPABASE CONNECTION TEST */}
 
         <section style={{ padding: "30px 20px", textAlign: "center" }}>
           <SupabaseTest />
