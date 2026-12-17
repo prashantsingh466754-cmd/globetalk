@@ -139,6 +139,12 @@ function Discover() {
     );
   }
 
+  const interestIcons = {
+    Student: "🎓",
+    Gamer: "🎮",
+    Coder: "💻",
+  };
+
   return (
     <div className="discover-page">
       <header className="discover-header">
@@ -159,11 +165,18 @@ function Discover() {
           <p className="discover-eyebrow">YOUR WORLD AWAITS</p>
           <h1>Meet your people.</h1>
           <p>
-            Discover gamers and coders from around the world.
+            Discover students, gamers and coders from around the world.
           </p>
         </div>
 
         <div className="discover-filters">
+          <button
+            className={interest === "Student" ? "active" : ""}
+            onClick={() => setInterest("Student")}
+          >
+            🎓 Students
+          </button>
+
           <button
             className={interest === "Gamer" ? "active" : ""}
             onClick={() => setInterest("Gamer")}
@@ -198,7 +211,7 @@ function Discover() {
             {profiles.map((person) => (
               <div className="person-card" key={person.id}>
                 <div className="person-avatar">
-                  {person.interest === "Gamer" ? "🎮" : "💻"}
+                  {interestIcons[person.interest] || "🌍"}
                 </div>
 
                 <h2>{person.name || "GlobeTalk User"}</h2>
@@ -210,7 +223,10 @@ function Discover() {
                 <div className="person-details">
                   <p>🌍 {person.country || "Unknown"}</p>
                   <p>🗣️ {person.language || "Not selected"}</p>
-                  <p>{person.interest}</p>
+                  <p>
+                    {interestIcons[person.interest] || "🌍"}{" "}
+                    {person.interest}
+                  </p>
                 </div>
 
                 <p className="person-bio">

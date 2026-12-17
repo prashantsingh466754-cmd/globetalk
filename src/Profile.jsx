@@ -45,9 +45,7 @@ function Profile({ mode = "create", onBack }) {
 
       const { data, error } = await supabase
         .from("profiles")
-        .select(
-          "name, username, country, language, interest, bio, timezone"
-        )
+        .select("name, username, country, language, interest, bio, timezone")
         .eq("id", user.id)
         .single();
 
@@ -144,9 +142,7 @@ function Profile({ mode = "create", onBack }) {
     return (
       <div className="profile-page">
         <div className="profile-card">
-          <p className="profile-status">
-            Loading your profile...
-          </p>
+          <p className="profile-status">Loading your profile...</p>
         </div>
       </div>
     );
@@ -162,9 +158,7 @@ function Profile({ mode = "create", onBack }) {
         <div className="profile-icon">👤</div>
 
         <h1>
-          {mode === "edit"
-            ? "Edit Your Profile"
-            : "Complete Your Profile"}
+          {mode === "edit" ? "Edit Your Profile" : "Complete Your Profile"}
         </h1>
 
         <p className="profile-subtitle">
@@ -222,6 +216,7 @@ function Profile({ mode = "create", onBack }) {
               value={interest}
               onChange={(e) => setInterest(e.target.value)}
             >
+              <option value="Student">Student 🎓</option>
               <option value="Gamer">Gamer 🎮</option>
               <option value="Coder">Coder 💻</option>
             </select>
@@ -281,7 +276,7 @@ function Profile({ mode = "create", onBack }) {
                 cursor: "pointer",
               }}
             >
-              ← Back to Discover
+              Back
             </button>
           )}
         </form>
