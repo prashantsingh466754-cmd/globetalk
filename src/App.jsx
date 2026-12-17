@@ -27,17 +27,17 @@ function App() {
 
   const interests = [
     {
-      icon: "ðŸŽ“",
+      icon: "🎓",
       name: "Students",
       count: "Connect with students worldwide",
     },
     {
-      icon: "ðŸ’»",
+      icon: "💻",
       name: "Coders",
       count: "Connect with coders worldwide",
     },
     {
-      icon: "ðŸŽ®",
+      icon: "🎮",
       name: "Gamers",
       count: "Meet gaming friends worldwide",
     },
@@ -93,7 +93,7 @@ function App() {
     <div className="app">
       <nav className="navbar">
         <a className="logo" href="#">
-          ðŸŒ GlobeTalk<span>.</span>
+          🌍 GlobeTalk<span>.</span>
         </a>
 
         <div className="nav-links">
@@ -146,7 +146,7 @@ function App() {
         <section className="hero">
           <div className="hero-content">
             <div className="announcement">
-              âœ¨ Meet the world. Break language barriers.
+              ✨ Meet the world. Break language barriers.
             </div>
 
             <h1>
@@ -162,19 +162,19 @@ function App() {
             </p>
 
             <p className="hero-tagline">
-              ðŸŒ Make a friend in another country in under 60 seconds.
+              🌍 Make a friend in another country in under 60 seconds.
             </p>
 
             <div className="hero-actions">
               <button className="primary-btn" onClick={openSignup}>
-                Join Beta <span>â†’</span>
+                Join Beta <span>→</span>
               </button>
             </div>
 
             <div className="language-info">
-              <span>ðŸ‡®ðŸ‡³ Hindi</span>
-              <span className="language-arrow">â†”</span>
-              <span>ðŸ‡¬ðŸ‡§ English</span>
+              <span>🇮🇳 Hindi</span>
+              <span className="language-arrow">↔</span>
+              <span>🇬🇧 English</span>
               <span className="ai-label">AI Translation</span>
             </div>
           </div>
@@ -184,7 +184,7 @@ function App() {
               <div className="globe-glow"></div>
 
               <div className="earth-globe">
-                <div className="earth-surface">ðŸŒ</div>
+                <div className="earth-surface">🌍</div>
               </div>
 
               <div className="earth-orbit earth-orbit-one"></div>
@@ -207,7 +207,7 @@ function App() {
               </div>
 
               <div className="floating-card card-world">
-                âœ¨ One world
+                ✨ One world
               </div>
             </div>
           </div>
@@ -228,10 +228,10 @@ function App() {
           <div className="demo-box">
             <div className="demo-person">
               <div className="demo-person-heading">
-                <span className="demo-avatar">ðŸ‡®ðŸ‡³</span>
+                <span className="demo-avatar">🇮🇳</span>
                 <div>
                   <h3>Aman</h3>
-                  <span>India Â· Original message</span>
+                  <span>India · Original message</span>
                 </div>
               </div>
 
@@ -243,7 +243,7 @@ function App() {
 
             <div className="atlas-connector">
               <div className="atlas-line"></div>
-              <div className="atlas-icon">ðŸ¤–</div>
+              <div className="atlas-icon">🤖</div>
               <h3>Atlas AI</h3>
               <p>Instant AI Translation</p>
               <div className="atlas-line"></div>
@@ -251,10 +251,10 @@ function App() {
 
             <div className="demo-person">
               <div className="demo-person-heading">
-                <span className="demo-avatar">ðŸ‡ºðŸ‡¸</span>
+                <span className="demo-avatar">🇺🇸</span>
                 <div>
                   <h3>Mike</h3>
-                  <span>USA Â· Translated message</span>
+                  <span>USA · Translated message</span>
                 </div>
               </div>
 
@@ -265,7 +265,7 @@ function App() {
             </div>
 
             <div className="demo-footer">
-              <span>âœ¨</span>
+              <span>✨</span>
               Same meaning. Different languages.
             </div>
           </div>
@@ -276,7 +276,7 @@ function App() {
         <section className="founder-section" id="founding-explorer">
           <div className="founder-heading">
             <span className="eyebrow">BE PART OF HISTORY</span>
-            <h2>â­ Founding Explorer</h2>
+            <h2>⭐ Founding Explorer</h2>
             <p>Become a pioneer.</p>
             <p>
               Join the first 100 explorers helping build a world
@@ -287,7 +287,7 @@ function App() {
           <div className="founder-content">
             <div className="founder-info">
               <span className="eyebrow">
-                â­ EXCLUSIVE FOUNDING PROGRAM
+                ⭐ EXCLUSIVE FOUNDING PROGRAM
               </span>
               <h2>Only the first 100.</h2>
               <p>
@@ -302,14 +302,14 @@ function App() {
               </div>
 
               <button className="primary-btn" onClick={openSignup}>
-                Become a Founding Explorer â†’
+                Become a Founding Explorer →
               </button>
             </div>
 
             <div className="founder-card">
-              <span>ðŸŒ GLOBETALK</span>
-              <h2>â­ GOLD</h2>
-              <div className="founder-star">âœ¦</div>
+              <span>🌍 GLOBETALK</span>
+              <h2>⭐ GOLD</h2>
+              <div className="founder-star">✦</div>
               <h3>YOUR NAME</h3>
               <p>FOUNDING EXPLORER</p>
               <strong>MEMBER #---</strong>
@@ -317,7 +317,7 @@ function App() {
                 ONE OF GLOBETALK'S FIRST 100 MEMBERS
               </small>
               <div className="founder-card-footer">
-                GLOBAL COMMUNITY Â· SINCE 2026
+                GLOBAL COMMUNITY · SINCE 2026
               </div>
               <small>
                 Illustrative card preview. Membership numbers will be
@@ -331,14 +331,14 @@ function App() {
           <div className="hall-section">
             <div className="hall-heading">
               <span className="eyebrow">CELEBRATING OUR PIONEERS</span>
-              <h2>ðŸ›ï¸ Hall of Fame</h2>
+              <h2>🏛️ Hall of Fame</h2>
               <p>
                 The people who helped GlobeTalk begin its journey.
               </p>
             </div>
 
             <div className="hall-empty">
-              <div className="hall-empty-icon">ðŸŒ</div>
+              <div className="hall-empty-icon">🌍</div>
               <h3>Your name could be here.</h3>
               <p>
                 Our first explorers will appear here as members
@@ -348,7 +348,7 @@ function App() {
                 className="founder-secondary-btn"
                 onClick={openSignup}
               >
-                Join the First Explorers â†’
+                Join the First Explorers →
               </button>
             </div>
           </div>
@@ -356,7 +356,7 @@ function App() {
           {/* GLOBAL CHALLENGE */}
 
           <div className="founder-challenge">
-            <div className="challenge-icon">ðŸ”¥</div>
+            <div className="challenge-icon">🔥</div>
             <span className="eyebrow">YOUR GLOBAL ADVENTURE</span>
             <h2>Founding Explorer Challenge</h2>
 
@@ -369,23 +369,23 @@ function App() {
               <h3>Potential rewards</h3>
 
               <div className="challenge-reward-item">
-                <span>â­</span>
+                <span>⭐</span>
                 <p>Founding Explorer Badge</p>
               </div>
 
               <div className="challenge-reward-item">
-                <span>ðŸ›ï¸</span>
+                <span>🏛️</span>
                 <p>Hall of Fame Profile</p>
               </div>
 
               <div className="challenge-reward-item">
-                <span>ðŸŒ</span>
+                <span>🌍</span>
                 <p>World Passport Unlock</p>
               </div>
             </div>
 
             <span className="challenge-coming-soon">
-              CHALLENGE TRACKING Â· COMING SOON
+              CHALLENGE TRACKING · COMING SOON
             </span>
           </div>
         </section>
@@ -408,7 +408,7 @@ function App() {
                 <div className="interest-icon">{item.icon}</div>
                 <h3>{item.name}</h3>
                 <p>{item.count}</p>
-                <span className="card-arrow">â†’</span>
+                <span className="card-arrow">→</span>
               </div>
             ))}
           </div>
@@ -418,7 +418,7 @@ function App() {
               className="primary-btn"
               onClick={() => setShowDiscover(true)}
             >
-              Explore Connect World â†’
+              Explore Connect World →
             </button>
           </div>
         </section>
@@ -443,10 +443,10 @@ function App() {
 
       <footer>
         <a className="logo" href="#">
-          ðŸŒ GlobeTalk<span>.</span>
+          🌍 GlobeTalk<span>.</span>
         </a>
-        <p>GlobeTalk Â· Connect Without Limits</p>
-        <small>Â© 2026 GlobeTalk. All rights reserved.</small>
+        <p>GlobeTalk · Connect Without Limits</p>
+        <small>© 2026 GlobeTalk. All rights reserved.</small>
       </footer>
     </div>
   );
