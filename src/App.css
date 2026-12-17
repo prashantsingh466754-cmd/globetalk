@@ -314,7 +314,19 @@ img {
   font-size: clamp(55px, 10vw, 105px);
   line-height: 1;
   filter: drop-shadow(0 0 12px #72c5ff99);
-  transform: none;
+  transform-origin: center center;
+  transform-box: fill-box;
+  animation: earth-rotate 24s linear infinite;
+  will-change: transform;
+}
+
+@keyframes earth-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* ==========================================
@@ -1221,12 +1233,10 @@ footer small {
 
   .earth-globe {
     width: 32%;
-    animation: none;
   }
 
   .earth-surface {
     font-size: clamp(55px, 15vw, 85px);
-    transform: none;
   }
 
   .country-label {
@@ -1239,6 +1249,15 @@ footer small {
   .country-label img {
     width: 19px;
     height: 13px;
+  }
+
+  /* Keep France and Germany fully inside mobile screen */
+  .country-position-3 {
+    left: 82%;
+  }
+
+  .country-position-7 {
+    left: 18%;
   }
 
   .floating-card {
@@ -1424,6 +1443,15 @@ footer small {
   .country-position-15 {
     top: 13%;
     left: 76%;
+  }
+
+  /* Extra mobile protection for side country labels */
+  .country-position-3 {
+    left: 82%;
+  }
+
+  .country-position-7 {
+    left: 18%;
   }
 
   .demo-box {
