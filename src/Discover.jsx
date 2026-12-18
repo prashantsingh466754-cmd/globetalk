@@ -3,6 +3,7 @@ import "./Discover.css";
 import { supabase } from "./supabaseClient";
 import Chat from "./Chat";
 import Profile from "./Profile";
+import WorldPassport from "./WorldPassport";
 
 function Discover() {
   const [profiles, setProfiles] = useState([]);
@@ -19,6 +20,7 @@ function Discover() {
 
   const [selectedFriend, setSelectedFriend] = useState(null);
   const [showMyProfile, setShowMyProfile] = useState(false);
+  const [showWorldPassport, setShowWorldPassport] = useState(false);
 
   useEffect(() => {
     loadProfiles();
@@ -197,6 +199,14 @@ function Discover() {
     );
   }
 
+  if (showWorldPassport) {
+    return (
+      <WorldPassport
+        onBack={() => setShowWorldPassport(false)}
+      />
+    );
+  }
+
   if (selectedFriend) {
     return (
       <Chat
@@ -224,6 +234,13 @@ function Discover() {
           onClick={() => setShowMyProfile(true)}
         >
           👤 My Profile
+        </button>
+
+        <button
+          className="my-profile-button"
+          onClick={() => setShowWorldPassport(true)}
+        >
+          🌍 World Passport
         </button>
       </header>
 

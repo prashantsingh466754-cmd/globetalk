@@ -1,0 +1,269 @@
+.passport-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 50% 0%, #172b50 0%, transparent 45%),
+    #080d19;
+  color: #fff;
+  font-family: Inter, Arial, sans-serif;
+  padding: 24px;
+}
+
+.passport-header {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.passport-back {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.passport-back:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.passport-brand {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.passport-main {
+  max-width: 1000px;
+  margin: 55px auto 30px;
+}
+
+.passport-hero {
+  text-align: center;
+  padding: 48px 20px;
+  border: 1px solid rgba(120, 160, 255, 0.2);
+  border-radius: 24px;
+  background: linear-gradient(
+    135deg,
+    rgba(30, 55, 100, 0.7),
+    rgba(17, 25, 48, 0.75)
+  );
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.passport-icon {
+  font-size: 55px;
+  margin-bottom: 18px;
+}
+
+.passport-eyebrow {
+  color: #8eb5ff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.passport-hero h1 {
+  font-size: clamp(34px, 6vw, 55px);
+  margin: 12px 0;
+  background: linear-gradient(90deg, #fff, #91baff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.passport-hero > p:not(.passport-eyebrow) {
+  color: #b8c5dc;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.passport-stats {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+
+.passport-stat {
+  min-width: 165px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.passport-stat strong {
+  color: #9ec2ff;
+  font-size: 32px;
+}
+
+.passport-stat span {
+  color: #c0cce0;
+  font-size: 13px;
+}
+
+.passport-collection {
+  margin-top: 35px;
+  padding: 28px;
+  background: rgba(16, 25, 45, 0.85);
+  border: 1px solid rgba(120, 160, 255, 0.15);
+  border-radius: 22px;
+}
+
+.passport-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.passport-section-heading p {
+  color: #8eb5ff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.passport-section-heading h2 {
+  font-size: 25px;
+  margin-top: 7px;
+}
+
+.passport-section-heading > span {
+  font-size: 32px;
+}
+
+.passport-stamp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 16px;
+}
+
+.passport-stamp {
+  text-align: center;
+  padding: 25px 12px;
+  border: 1px dashed rgba(132, 174, 255, 0.5);
+  border-radius: 16px;
+  background: rgba(40, 65, 110, 0.22);
+}
+
+.passport-stamp-icon {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 14px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(90, 135, 220, 0.18);
+  font-size: 30px;
+}
+
+.passport-stamp h3 {
+  font-size: 18px;
+  margin-bottom: 9px;
+  overflow-wrap: anywhere;
+}
+
+.passport-stamp span {
+  display: block;
+  color: #8eb5ff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.passport-stamp small {
+  display: block;
+  color: #aab8d0;
+  margin-top: 12px;
+}
+
+.passport-empty,
+.passport-message,
+.passport-error {
+  text-align: center;
+  padding: 45px 15px;
+  color: #b8c5dc;
+  line-height: 1.7;
+}
+
+.passport-empty > div {
+  font-size: 50px;
+  margin-bottom: 15px;
+}
+
+.passport-empty h3 {
+  color: #fff;
+  font-size: 21px;
+  margin-bottom: 10px;
+}
+
+.passport-error {
+  color: #ff9c9c;
+}
+
+.passport-error button {
+  display: block;
+  margin: 15px auto 0;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 9px;
+  background: #315fba;
+  color: #fff;
+  cursor: pointer;
+}
+
+.passport-footer {
+  text-align: center;
+  margin-top: 30px;
+  color: #8493ad;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .passport-page {
+    padding: 15px;
+  }
+
+  .passport-header {
+    align-items: flex-start;
+  }
+
+  .passport-back {
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  .passport-brand {
+    font-size: 16px;
+  }
+
+  .passport-main {
+    margin-top: 30px;
+  }
+
+  .passport-hero {
+    padding: 35px 15px;
+  }
+
+  .passport-collection {
+    padding: 20px 14px;
+  }
+
+  .passport-stats {
+    gap: 10px;
+  }
+
+  .passport-stat {
+    min-width: 130px;
+    padding: 15px 10px;
+  }
+}
