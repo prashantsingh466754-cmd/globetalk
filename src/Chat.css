@@ -52,6 +52,83 @@
   font-size: 13px;
 }
 
+/* Friend Streak */
+.friend-streak-card {
+  width: min(750px, calc(100% - 36px));
+  margin: 14px auto 0;
+  padding: 15px 18px;
+  border: 1px solid #35456b;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #172541, #211b3d);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.friend-streak-top {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.friend-streak-icon {
+  font-size: 35px;
+}
+
+.friend-streak-current,
+.friend-streak-best {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.friend-streak-current {
+  flex: 1;
+}
+
+.friend-streak-current span,
+.friend-streak-best span {
+  color: #b9c5dc;
+  font-size: 12px;
+}
+
+.friend-streak-current strong {
+  color: #ff9f43;
+  font-size: 21px;
+}
+
+.friend-streak-best strong {
+  color: #facc15;
+  font-size: 17px;
+}
+
+.friend-streak-progress {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.friend-streak-progress span {
+  padding: 7px 11px;
+  border: 1px solid #405071;
+  border-radius: 20px;
+  color: #bdc8dc;
+  background: #111b31;
+  font-size: 12px;
+}
+
+.friend-streak-progress span.done {
+  color: #86efac;
+  border-color: #26734b;
+  background: #123324;
+}
+
+.friend-streak-card > p {
+  margin: 12px 0 0;
+  color: #b9c5dc;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
 .chat-messages {
   flex: 1;
   min-height: 0;
@@ -186,6 +263,28 @@
   .chat-header {
     padding: 13px;
     gap: 12px;
+  }
+
+  .friend-streak-card {
+    width: calc(100% - 24px);
+    margin-top: 10px;
+    padding: 13px;
+  }
+
+  .friend-streak-top {
+    gap: 10px;
+  }
+
+  .friend-streak-icon {
+    font-size: 29px;
+  }
+
+  .friend-streak-current strong {
+    font-size: 18px;
+  }
+
+  .friend-streak-best strong {
+    font-size: 15px;
   }
 
   .chat-messages {

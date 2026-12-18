@@ -9,9 +9,33 @@ function Chat({ friend, onBack }) {
   const [sending, setSending] = useState(false);
   const [message, setMessage] = useState("");
   const [userId, setUserId] = useState(null);
+  const [streak, setStreak] = useState(null);
 
   const bottomRef = useRef(null);
   const inputRef = useRef(null);
+
+  async function loadStreak(currentUserId) {
+    if (!currentUserId || !friend?.id) return;
+
+    const userOne =
+      currentUserId < friend.id ? currentUserId : friend.id;
+    const userTwo =
+      currentUserId < friend.id ? friend.id : currentUserId;
+
+    const { data, error } = await supabase
+      .from("friend_streaks")
+      .select("*")
+      .eq("user_one", userOne)
+      .eq("user_two", userTwo)
+      .maybeSingle();
+
+    if (error) {
+      console.error("Friend streak loading error:", error);
+      return;
+    }
+
+    setStreak(data);
+  }
 
   function handleTextChange(e) {
     setText(e.target.value);
@@ -53,6 +77,8 @@ function Chat({ friend, onBack }) {
 
         setMessages(data || []);
         setLoading(false);
+
+        await loadStreak(user.id);
 
         function belongsToChat(item) {
           return (
@@ -97,7 +123,10 @@ function Chat({ friend, onBack }) {
               table: "messages",
             },
             (payload) => {
+              if (!belongsToChat(payload.new)) return;
+
               updateMessage(payload.new);
+              void loadStreak(user.id);
             }
           )
           .on(
@@ -182,6 +211,8 @@ function Chat({ friend, onBack }) {
         inputRef.current.style.height = "auto";
       }
 
+      void loadStreak(userId);
+
       setSending(false);
 
       void (async () => {
@@ -228,6 +259,32 @@ function Chat({ friend, onBack }) {
     }
   }
 
+  const todayUTC = new Date().toISOString().slice(0, 10);
+  const yesterdayUTC = new Date(Date.now() - 86400000)
+    .toISOString()
+    .slice(0, 10);
+
+  const lastCompletedDate = streak?.last_completed_date;
+
+  const activeStreak =
+    lastCompletedDate === todayUTC ||
+    lastCompletedDate === yesterdayUTC;
+
+  const currentStreak =
+    activeStreak ? streak?.current_streak || 0 : 0;
+
+  const myActivityDone =
+    userId &&
+    (streak?.user_one === userId
+      ? streak?.user_one_activity_date === todayUTC
+      : streak?.user_two_activity_date === todayUTC);
+
+  const friendActivityDone =
+    userId &&
+    (streak?.user_one === userId
+      ? streak?.user_two_activity_date === todayUTC
+      : streak?.user_one_activity_date === todayUTC);
+
   return (
     <div className="chat-page">
       <header className="chat-header">
@@ -245,6 +302,38 @@ function Chat({ friend, onBack }) {
           </h3>
         </div>
       </header>
+
+      <section className="friend-streak-card">
+        <div className="friend-streak-top">
+          <div className="friend-streak-icon">🔥</div>
+
+          <div className="friend-streak-current">
+            <span>Current Streak</span>
+            <strong>{currentStreak} days</strong>
+          </div>
+
+          <div className="friend-streak-best">
+            <span>🏆 Best Streak</span>
+            <strong>{streak?.best_streak || 0} days</strong>
+          </div>
+        </div>
+
+        <div className="friend-streak-progress">
+          <span className={myActivityDone ? "done" : ""}>
+            {myActivityDone ? "✓" : "○"} You
+          </span>
+
+          <span className={friendActivityDone ? "done" : ""}>
+            {friendActivityDone ? "✓" : "○"} {friend.username || friend.name || "Friend"}
+          </span>
+        </div>
+
+        <p>
+          {myActivityDone && friendActivityDone
+            ? "🔥 Both of you completed today's streak!"
+            : "Both friends need to send at least one message today to continue the streak."}
+        </p>
+      </section>
 
       <main className="chat-messages">
         {loading ? (
