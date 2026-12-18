@@ -4,6 +4,7 @@ import { supabase } from "./supabaseClient";
 import Chat from "./Chat";
 import Profile from "./Profile";
 import WorldPassport from "./WorldPassport";
+import CountryOfDay from "./CountryOfDay";
 
 function Discover() {
   const [profiles, setProfiles] = useState([]);
@@ -21,6 +22,7 @@ function Discover() {
   const [selectedFriend, setSelectedFriend] = useState(null);
   const [showMyProfile, setShowMyProfile] = useState(false);
   const [showWorldPassport, setShowWorldPassport] = useState(false);
+  const [showCountryOfDay, setShowCountryOfDay] = useState(false);
 
   useEffect(() => {
     loadProfiles();
@@ -207,6 +209,14 @@ function Discover() {
     );
   }
 
+  if (showCountryOfDay) {
+    return (
+      <CountryOfDay
+        onBack={() => setShowCountryOfDay(false)}
+      />
+    );
+  }
+
   if (selectedFriend) {
     return (
       <Chat
@@ -241,6 +251,13 @@ function Discover() {
           onClick={() => setShowWorldPassport(true)}
         >
           🌍 World Passport
+        </button>
+
+        <button
+          className="my-profile-button"
+          onClick={() => setShowCountryOfDay(true)}
+        >
+          🌍 Country of the Day
         </button>
       </header>
 
