@@ -15,6 +15,7 @@ function Profile({ mode = "create", onBack }) {
   const [username, setUsername] = useState("");
   const [country, setCountry] = useState("");
   const [language, setLanguage] = useState("Hinglish");
+  const [learningLanguage, setLearningLanguage] = useState("English");
   const [interest, setInterest] = useState("Coder");
   const [bio, setBio] = useState("");
   const [timezone, setTimezone] = useState(getLocalTimezone());
@@ -45,7 +46,9 @@ function Profile({ mode = "create", onBack }) {
 
       const { data, error } = await supabase
         .from("profiles")
-        .select("name, username, country, language, interest, bio, timezone")
+        .select(
+          "name, username, country, language, learning_language, interest, bio, timezone"
+        )
         .eq("id", user.id)
         .single();
 
@@ -55,6 +58,7 @@ function Profile({ mode = "create", onBack }) {
       setUsername(data.username || "");
       setCountry(data.country || "");
       setLanguage(data.language || "Hinglish");
+      setLearningLanguage(data.learning_language || "English");
       setInterest(data.interest || "Coder");
       setBio(data.bio || "");
       setTimezone(data.timezone || getLocalTimezone());
@@ -96,6 +100,7 @@ function Profile({ mode = "create", onBack }) {
         username: username.trim().toLowerCase(),
         country: country.trim(),
         language,
+        learning_language: learningLanguage,
         interest,
         bio: bio.trim(),
         timezone: timezone.trim(),
@@ -163,7 +168,7 @@ function Profile({ mode = "create", onBack }) {
 
         <p className="profile-subtitle">
           {mode === "edit"
-            ? "Update your details and preferred chat language."
+            ? "Update your details and language preferences."
             : "Tell the world a little about yourself."}
         </p>
 
@@ -207,6 +212,28 @@ function Profile({ mode = "create", onBack }) {
               <option value="Hindi">🇮🇳 Hindi</option>
               <option value="Hinglish">🇮🇳 Hinglish</option>
               <option value="English">🌍 English</option>
+            </select>
+          </div>
+
+          <div className="profile-field">
+            <label>Language I Want to Learn</label>
+            <select
+              value={learningLanguage}
+              onChange={(e) => setLearningLanguage(e.target.value)}
+            >
+              <option value="English">🌍 English</option>
+              <option value="Hindi">🇮🇳 Hindi</option>
+              <option value="Hinglish">🇮🇳 Hinglish</option>
+              <option value="French">🇫🇷 French</option>
+              <option value="Spanish">🇪🇸 Spanish</option>
+              <option value="German">🇩🇪 German</option>
+              <option value="Japanese">🇯🇵 Japanese</option>
+              <option value="Korean">🇰🇷 Korean</option>
+              <option value="Chinese">🇨🇳 Chinese</option>
+              <option value="Arabic">🌍 Arabic</option>
+              <option value="Portuguese">🇧🇷 Portuguese</option>
+              <option value="Russian">🇷🇺 Russian</option>
+              <option value="Italian">🇮🇹 Italian</option>
             </select>
           </div>
 
