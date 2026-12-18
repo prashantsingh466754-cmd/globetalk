@@ -11,6 +11,11 @@ function Chat({ friend, onBack }) {
   const [userId, setUserId] = useState(null);
   const [streak, setStreak] = useState(null);
 
+  const [icebreakerQuestions, setIcebreakerQuestions] = useState([]);
+  const [icebreakerLoading, setIcebreakerLoading] = useState(false);
+  const [icebreakerError, setIcebreakerError] = useState("");
+  const [icebreakerLanguage, setIcebreakerLanguage] = useState("");
+
   const bottomRef = useRef(null);
   const inputRef = useRef(null);
 
@@ -170,11 +175,48 @@ function Chat({ friend, onBack }) {
     });
   }, [messages]);
 
-  async function sendMessage(e) {
-    e.preventDefault();
+  async function generateIcebreakerQuestions() {
+    if (!friend?.id || icebreakerLoading) return;
 
-    const cleanText = text.trim();
+    setIcebreakerLoading(true);
+    setIcebreakerError("");
+    setIcebreakerQuestions([]);
 
+    try {
+      const {
+        data,
+        error,
+      } = await supabase.functions.invoke("atlas-icebreaker", {
+        body: {
+          friendId: friend.id,
+        },
+      });
+
+      if (error) throw error;
+
+      if (!data?.success || !Array.isArray(data.questions)) {
+        throw new Error(
+          data?.error || "Atlas AI could not generate questions."
+        );
+      }
+
+      if (data.questions.length !== 3) {
+        throw new Error("Atlas AI did not return three questions.");
+      }
+
+      setIcebreakerQuestions(data.questions);
+      setIcebreakerLanguage(data.targetLanguage || "Friend's language");
+    } catch (error) {
+      console.error("Atlas Ice Breaker error:", error);
+      setIcebreakerError(
+        error.message || "Could not generate questions. Please try again."
+      );
+    } finally {
+      setIcebreakerLoading(false);
+    }
+  }
+
+  async function sendMessageContent(cleanText) {
     if (!cleanText || !userId || sending || loading) return;
 
     setSending(true);
@@ -205,15 +247,19 @@ function Chat({ friend, onBack }) {
         return [...previous, data];
       });
 
-      setText("");
+      if (cleanText === text.trim()) {
+        setText("");
 
-      if (inputRef.current) {
-        inputRef.current.style.height = "auto";
+        if (inputRef.current) {
+          inputRef.current.style.height = "auto";
+        }
       }
 
-      void loadStreak(userId);
+      setIcebreakerQuestions((previous) =>
+        previous.filter((question) => question !== cleanText)
+      );
 
-      setSending(false);
+      void loadStreak(userId);
 
       void (async () => {
         try {
@@ -229,9 +275,7 @@ function Chat({ friend, onBack }) {
             }
           );
 
-          if (translationError) {
-            throw translationError;
-          }
+          if (translationError) throw translationError;
 
           if (!result?.success) {
             throw new Error(
@@ -241,10 +285,7 @@ function Chat({ friend, onBack }) {
 
           console.log("Translation completed:", data.id);
         } catch (error) {
-          console.error(
-            "Background translation error:",
-            error
-          );
+          console.error("Background translation error:", error);
         }
       })();
     } catch (error) {
@@ -257,6 +298,11 @@ function Chat({ friend, onBack }) {
     } finally {
       setSending(false);
     }
+  }
+
+  async function sendMessage(e) {
+    e.preventDefault();
+    await sendMessageContent(text.trim());
   }
 
   const todayUTC = new Date().toISOString().slice(0, 10);
@@ -333,6 +379,54 @@ function Chat({ friend, onBack }) {
             ? "🔥 Both of you completed today's streak!"
             : "Both friends need to send at least one message today to continue the streak."}
         </p>
+      </section>
+
+      <section className="icebreaker-panel">
+        <div className="icebreaker-heading">
+          <div>
+            <h3>✨ Atlas AI Ice Breaker</h3>
+            <p>Need an idea to start your conversation?</p>
+          </div>
+
+          <button
+            type="button"
+            className="icebreaker-generate"
+            onClick={generateIcebreakerQuestions}
+            disabled={icebreakerLoading || loading}
+          >
+            {icebreakerLoading ? "Thinking..." : "✨ Ask Atlas AI"}
+          </button>
+        </div>
+
+        {icebreakerLanguage && icebreakerQuestions.length > 0 && (
+          <p className="icebreaker-language">
+            Questions in {icebreakerLanguage}
+          </p>
+        )}
+
+        {icebreakerError && (
+          <p className="icebreaker-error">{icebreakerError}</p>
+        )}
+
+        {icebreakerQuestions.length > 0 && (
+          <div className="icebreaker-questions">
+            {icebreakerQuestions.map((question, index) => (
+              <div className="icebreaker-question" key={`${index}-${question}`}>
+                <p>
+                  <strong>{index + 1}.</strong> {question}
+                </p>
+
+                <button
+                  type="button"
+                  onClick={() => sendMessageContent(question)}
+                  disabled={sending || loading}
+                >
+                  {sending ? "Sending..." : "Send Question ➤"}
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
       </section>
 
       <main className="chat-messages">
