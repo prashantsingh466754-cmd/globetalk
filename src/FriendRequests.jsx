@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import "./FriendRequests.css";
 import { supabase } from "./supabaseClient";
 
-function FriendRequests() {
+function FriendRequests({ onBack }) {
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
@@ -77,8 +77,10 @@ function FriendRequests() {
     setMessage("");
 
     try {
-      const { data: { user }, error: userError } =
-        await supabase.auth.getUser();
+      const {
+        data: { user },
+        error: userError,
+      } = await supabase.auth.getUser();
 
       if (userError) throw userError;
       if (!user) throw new Error("Please log in first.");
@@ -120,7 +122,16 @@ function FriendRequests() {
         <a href="/" className="requests-logo">
           🌍 GlobeTalk<span>.</span>
         </a>
+
         <span className="requests-label">FRIEND REQUESTS</span>
+
+        <button
+          type="button"
+          className="my-profile-button"
+          onClick={onBack}
+        >
+          ← Back to Connect World
+        </button>
       </header>
 
       <main className="requests-main">

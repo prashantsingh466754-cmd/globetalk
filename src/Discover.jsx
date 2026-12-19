@@ -5,6 +5,8 @@ import Chat from "./Chat";
 import Profile from "./Profile";
 import WorldPassport from "./WorldPassport";
 import CountryOfDay from "./CountryOfDay";
+import DailyGlobalQuestion from "./DailyGlobalQuestion";
+import FriendRequests from "./FriendRequests";
 
 function Discover() {
   const [profiles, setProfiles] = useState([]);
@@ -23,6 +25,8 @@ function Discover() {
   const [showMyProfile, setShowMyProfile] = useState(false);
   const [showWorldPassport, setShowWorldPassport] = useState(false);
   const [showCountryOfDay, setShowCountryOfDay] = useState(false);
+  const [showDailyQuestion, setShowDailyQuestion] = useState(false);
+  const [showFriendRequests, setShowFriendRequests] = useState(false);
 
   useEffect(() => {
     loadProfiles();
@@ -47,7 +51,6 @@ function Discover() {
         return;
       }
 
-      // Load current user's language preferences
       const { data: myProfile, error: myProfileError } =
         await supabase
           .from("profiles")
@@ -57,7 +60,6 @@ function Discover() {
 
       if (myProfileError) throw myProfileError;
 
-      // Load existing friend requests
       const { data: requests, error: requestError } =
         await supabase
           .from("friend_requests")
@@ -96,7 +98,6 @@ function Discover() {
       setAcceptedFriends(accepted);
       setIncomingRequests(incoming);
 
-      // Load other users
       let query = supabase
         .from("profiles")
         .select(
@@ -115,7 +116,6 @@ function Discover() {
 
       let filteredPeople = people || [];
 
-      // Reciprocal language exchange matching
       if (viewMode === "language") {
         const myLanguage = myProfile.language;
         const myLearningLanguage = myProfile.learning_language;
@@ -217,6 +217,22 @@ function Discover() {
     );
   }
 
+  if (showDailyQuestion) {
+    return (
+      <DailyGlobalQuestion
+        onBack={() => setShowDailyQuestion(false)}
+      />
+    );
+  }
+
+  if (showFriendRequests) {
+    return (
+      <FriendRequests
+        onBack={() => setShowFriendRequests(false)}
+      />
+    );
+  }
+
   if (selectedFriend) {
     return (
       <Chat
@@ -258,6 +274,20 @@ function Discover() {
           onClick={() => setShowCountryOfDay(true)}
         >
           🌍 Country of the Day
+        </button>
+
+        <button
+          className="my-profile-button"
+          onClick={() => setShowDailyQuestion(true)}
+        >
+          🌍 Daily Questions
+        </button>
+
+        <button
+          className="my-profile-button"
+          onClick={() => setShowFriendRequests(true)}
+        >
+          👥 Friend Requests
         </button>
       </header>
 
