@@ -1,12 +1,16 @@
-﻿import { useState } from "react";
+﻿import { useEffect, useState } from "react";
 import "./App.css";
 import Auth from "./Auth";
 import SupabaseTest from "./SupabaseTest";
 import Discover from "./Discover";
 import FriendRequests from "./FriendRequests";
 import DailyGlobalQuestion from "./DailyGlobalQuestion";
+import CountryOfDay from "./CountryOfDay";
+import { supabase } from "./supabaseClient";
 
 function App() {
+  const [checkingSession, setCheckingSession] = useState(true);
+
   const [showAuth, setShowAuth] = useState(() => {
     return (
       window.location.hash.includes("type=recovery") ||
@@ -19,6 +23,49 @@ function App() {
   const [showDiscover, setShowDiscover] = useState(false);
   const [showRequests, setShowRequests] = useState(false);
   const [showDailyQuestion, setShowDailyQuestion] = useState(false);
+  const [showCountryOfDay, setShowCountryOfDay] = useState(false);
+
+  // Restore an existing Supabase login session.
+  useEffect(() => {
+    let active = true;
+
+    async function restoreSession() {
+      const { data, error } = await supabase.auth.getSession();
+
+      if (!active) return;
+
+      if (error) {
+        console.error("Session restore error:", error);
+      }
+
+      if (data?.session) {
+        setShowDiscover(true);
+      }
+
+      setCheckingSession(false);
+    }
+
+    restoreSession();
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event, session) => {
+      if (!active) return;
+
+      if (event === "SIGNED_IN" && session) {
+        setShowDiscover(true);
+      }
+
+      if (event === "SIGNED_OUT") {
+        setShowDiscover(false);
+      }
+    });
+
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
+  }, []);
 
   const openSignup = () => {
     setAuthMode("signup");
@@ -61,6 +108,15 @@ function App() {
     { name: "UK", code: "gb" },
   ];
 
+  if (checkingSession) {
+    return (
+      <div className="app-session-loading">
+        <div>🌍</div>
+        <p>Connecting to GlobeTalk...</p>
+      </div>
+    );
+  }
+
   if (showAuth) {
     return (
       <Auth
@@ -77,6 +133,14 @@ function App() {
     );
   }
 
+  if (showCountryOfDay) {
+    return (
+      <CountryOfDay
+        onBack={() => setShowCountryOfDay(false)}
+      />
+    );
+  }
+
   if (showDiscover) {
     return <Discover />;
   }
@@ -86,7 +150,11 @@ function App() {
   }
 
   if (showDailyQuestion) {
-    return <DailyGlobalQuestion onBack={() => setShowDailyQuestion(false)} />;
+    return (
+      <DailyGlobalQuestion
+        onBack={() => setShowDailyQuestion(false)}
+      />
+    );
   }
 
   return (
@@ -113,6 +181,13 @@ function App() {
             onClick={() => setShowDailyQuestion(true)}
           >
             Daily Questions
+          </button>
+
+          <button
+            className="login-btn"
+            onClick={() => setShowCountryOfDay(true)}
+          >
+            🌍 Country of the Day
           </button>
 
           <button
@@ -210,6 +285,36 @@ function App() {
                 ✨ One world
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* COUNTRY OF THE DAY HOMEPAGE PREVIEW */}
+
+        <section className="home-country-section">
+          <div className="home-country-content">
+            <span className="eyebrow">
+              🌍 DISCOVER SOMETHING NEW EVERY DAY
+            </span>
+
+            <h2>Country of the Day</h2>
+
+            <p>
+              Explore a new country's culture, language, food and
+              interesting facts every day.
+            </p>
+
+            <button
+              className="primary-btn"
+              onClick={() => setShowCountryOfDay(true)}
+            >
+              Explore Today's Country →
+            </button>
+          </div>
+
+          <div className="home-country-visual">
+            <div className="home-country-globe">🌍</div>
+            <span>One day. One country.</span>
+            <strong>A world of discovery.</strong>
           </div>
         </section>
 
