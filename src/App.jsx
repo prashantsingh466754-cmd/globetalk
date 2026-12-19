@@ -25,7 +25,7 @@ function App() {
   const [showDailyQuestion, setShowDailyQuestion] = useState(false);
   const [showCountryOfDay, setShowCountryOfDay] = useState(false);
 
-  // Restore an existing Supabase login session.
+  // Restore login session without hiding the original homepage.
   useEffect(() => {
     let active = true;
 
@@ -38,10 +38,7 @@ function App() {
         console.error("Session restore error:", error);
       }
 
-      if (data?.session) {
-        setShowDiscover(true);
-      }
-
+      // Keep homepage visible even when the user is already logged in.
       setCheckingSession(false);
     }
 
@@ -53,11 +50,26 @@ function App() {
       if (!active) return;
 
       if (event === "SIGNED_IN" && session) {
-        setShowDiscover(true);
+        // After login, return to the original homepage.
+        setShowAuth(false);
+        setShowDiscover(false);
+        setShowRequests(false);
+        setShowDailyQuestion(false);
+        setShowCountryOfDay(false);
+
+        window.history.replaceState(
+          {},
+          document.title,
+          window.location.pathname
+        );
       }
 
       if (event === "SIGNED_OUT") {
+        setShowAuth(false);
         setShowDiscover(false);
+        setShowRequests(false);
+        setShowDailyQuestion(false);
+        setShowCountryOfDay(false);
       }
     });
 
@@ -146,7 +158,11 @@ function App() {
   }
 
   if (showRequests) {
-    return <FriendRequests />;
+    return (
+      <FriendRequests
+        onBack={() => setShowRequests(false)}
+      />
+    );
   }
 
   if (showDailyQuestion) {
