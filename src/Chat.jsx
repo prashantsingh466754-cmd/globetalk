@@ -11,6 +11,9 @@ function Chat({ friend, onBack }) {
   const [userId, setUserId] = useState(null);
   const [streak, setStreak] = useState(null);
 
+  const [myLanguage, setMyLanguage] = useState("");
+  const [friendLanguage, setFriendLanguage] = useState("");
+
   const [icebreakerQuestions, setIcebreakerQuestions] = useState([]);
   const [icebreakerLoading, setIcebreakerLoading] = useState(false);
   const [icebreakerError, setIcebreakerError] = useState("");
@@ -68,6 +71,32 @@ function Chat({ friend, onBack }) {
         if (!active) return;
 
         setUserId(user.id);
+
+        // Load both preferred chat languages.
+        const { data: languageProfiles, error: languageError } =
+          await supabase
+            .from("profiles")
+            .select("id, language")
+            .in("id", [user.id, friend.id]);
+
+        if (languageError) throw languageError;
+
+        const myProfile = languageProfiles?.find(
+          (profile) => profile.id === user.id
+        );
+
+        const friendProfile = languageProfiles?.find(
+          (profile) => profile.id === friend.id
+        );
+
+        if (!myProfile?.language || !friendProfile?.language) {
+          throw new Error("Could not load chat language preferences.");
+        }
+
+        if (!active) return;
+
+        setMyLanguage(myProfile.language);
+        setFriendLanguage(friendProfile.language);
 
         const { data, error } = await supabase
           .from("messages")
@@ -223,16 +252,21 @@ function Chat({ friend, onBack }) {
     setMessage("");
 
     try {
+      const sameLanguage =
+        myLanguage &&
+        friendLanguage &&
+        myLanguage === friendLanguage;
+
       const { data, error } = await supabase
         .from("messages")
         .insert({
           sender_id: userId,
           receiver_id: friend.id,
           content: cleanText,
-          translated_content: null,
-          source_language: "auto",
-          target_language: null,
-          translation_status: "pending",
+          translated_content: sameLanguage ? cleanText : null,
+          source_language: myLanguage || "auto",
+          target_language: friendLanguage || null,
+          translation_status: sameLanguage ? "translated" : "pending",
         })
         .select()
         .single();
@@ -261,33 +295,36 @@ function Chat({ friend, onBack }) {
 
       void loadStreak(userId);
 
-      void (async () => {
-        try {
-          const {
-            data: result,
-            error: translationError,
-          } = await supabase.functions.invoke(
-            "translate-message",
-            {
-              body: {
-                messageId: data.id,
-              },
-            }
-          );
-
-          if (translationError) throw translationError;
-
-          if (!result?.success) {
-            throw new Error(
-              result?.error || "Translation failed."
+      // Only different-language messages need the translation function.
+      if (!sameLanguage) {
+        void (async () => {
+          try {
+            const {
+              data: result,
+              error: translationError,
+            } = await supabase.functions.invoke(
+              "translate-message",
+              {
+                body: {
+                  messageId: data.id,
+                },
+              }
             );
-          }
 
-          console.log("Translation completed:", data.id);
-        } catch (error) {
-          console.error("Background translation error:", error);
-        }
-      })();
+            if (translationError) throw translationError;
+
+            if (!result?.success) {
+              throw new Error(
+                result?.error || "Translation failed."
+              );
+            }
+
+            console.log("Translation completed:", data.id);
+          } catch (error) {
+            console.error("Background translation error:", error);
+          }
+        })();
+      }
     } catch (error) {
       console.error("Message sending error:", error);
 
@@ -370,7 +407,8 @@ function Chat({ friend, onBack }) {
           </span>
 
           <span className={friendActivityDone ? "done" : ""}>
-            {friendActivityDone ? "✓" : "○"} {friend.username || friend.name || "Friend"}
+            {friendActivityDone ? "✓" : "○"}{" "}
+            {friend.username || friend.name || "Friend"}
           </span>
         </div>
 
@@ -411,7 +449,10 @@ function Chat({ friend, onBack }) {
         {icebreakerQuestions.length > 0 && (
           <div className="icebreaker-questions">
             {icebreakerQuestions.map((question, index) => (
-              <div className="icebreaker-question" key={`${index}-${question}`}>
+              <div
+                className="icebreaker-question"
+                key={`${index}-${question}`}
+              >
                 <p>
                   <strong>{index + 1}.</strong> {question}
                 </p>
@@ -441,11 +482,17 @@ function Chat({ friend, onBack }) {
           messages.map((item) => {
             const isSent = item.sender_id === userId;
 
+            const isSameLanguage =
+              Boolean(item.source_language) &&
+              item.source_language !== "auto" &&
+              Boolean(item.target_language) &&
+              item.source_language === item.target_language;
+
             const isTranslated =
               item.translation_status === "translated" &&
               Boolean(item.translated_content);
 
-            if (!isSent && !isTranslated) {
+            if (!isSent && !isTranslated && !isSameLanguage) {
               return (
                 <div
                   key={item.id}
@@ -462,7 +509,9 @@ function Chat({ friend, onBack }) {
 
             const displayText = isSent
               ? item.content
-              : item.translated_content;
+              : isSameLanguage
+                ? item.translated_content || item.content
+                : item.translated_content;
 
             return (
               <div
@@ -475,7 +524,7 @@ function Chat({ friend, onBack }) {
               >
                 <p>{displayText}</p>
 
-                {!isSent && (
+                {!isSent && !isSameLanguage && (
                   <small>AI Translated</small>
                 )}
 
