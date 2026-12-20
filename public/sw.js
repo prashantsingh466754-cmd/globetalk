@@ -1,9 +1,10 @@
-﻿const CACHE_NAME = "globetalk-app-v1";
+﻿const CACHE_NAME = "globetalk-app-v2";
 
 const APP_SHELL = [
   "/",
   "/manifest.webmanifest",
-  "/globetalk-icon.svg"
+  "/globetalk-icon-192.png",
+  "/globetalk-icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {
