@@ -1,0 +1,20 @@
+﻿{
+  "id": "/",
+  "name": "GlobeTalk AI",
+  "short_name": "GlobeTalk",
+  "description": "Connect with the world. Chat in every language.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080d24",
+  "theme_color": "#080d24",
+  "icons": [
+    {
+      "src": "/globetalk-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
