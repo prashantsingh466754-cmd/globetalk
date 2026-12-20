@@ -177,7 +177,8 @@ function App() {
     <div className="app">
       <nav className="navbar">
         <a className="logo" href="#">
-          🌍 GlobeTalk<span>.</span>
+          <img className="logo-mark" src="/globetalk-logo.jpeg" alt="GlobeTalk AI" />
+          GlobeTalk<span>.</span>
         </a>
 
         <div className="nav-links">
@@ -564,7 +565,8 @@ function App() {
 
       <footer>
         <a className="logo" href="#">
-          🌍 GlobeTalk<span>.</span>
+          <img className="logo-mark" src="/globetalk-logo.jpeg" alt="GlobeTalk AI" />
+          GlobeTalk<span>.</span>
         </a>
         <p>GlobeTalk · Connect Without Limits</p>
         <small>© 2026 GlobeTalk. All rights reserved.</small>

@@ -1,4 +1,4 @@
-/* ==========================================
+﻿/* ==========================================
    GLOBETALK - COMPLETE RESPONSIVE DESIGN
    Premium Dark Blue + Purple Theme
 ========================================== */
@@ -1576,3 +1576,17 @@ a:focus-visible {
     font-size: 76px;
   }
 }
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-mark {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
