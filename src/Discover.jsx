@@ -243,9 +243,7 @@ function Discover() {
   }
 
   const interestIcons = {
-    Student: "🎓",
     Gamer: "🎮",
-    Coder: "💻",
   };
 
   return (
@@ -300,26 +298,11 @@ function Discover() {
           <h1>Meet your people.</h1>
 
           <p>
-            Discover students, gamers and coders from around
-            the world.
+            Find Free Fire players and gaming friends worldwide.
           </p>
         </div>
 
         <div className="discover-filters">
-          <button
-            className={
-              viewMode === "interests" && interest === "Student"
-                ? "active"
-                : ""
-            }
-            onClick={() => {
-              setViewMode("interests");
-              setInterest("Student");
-            }}
-          >
-            🎓 Students
-          </button>
-
           <button
             className={
               viewMode === "interests" && interest === "Gamer"
@@ -332,20 +315,6 @@ function Discover() {
             }}
           >
             🎮 Gamers
-          </button>
-
-          <button
-            className={
-              viewMode === "interests" && interest === "Coder"
-                ? "active"
-                : ""
-            }
-            onClick={() => {
-              setViewMode("interests");
-              setInterest("Coder");
-            }}
-          >
-            💻 Coders
           </button>
 
           <button
@@ -467,4 +436,4 @@ function Discover() {
   );
 }
 
-export default Discover;
+export default Discover; 

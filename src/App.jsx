@@ -3,75 +3,103 @@ import "./App.css";
 import Auth from "./Auth";
 import SupabaseTest from "./SupabaseTest";
 import Discover from "./Discover";
+import Chats from "./Chats";
 import FriendRequests from "./FriendRequests";
 import DailyGlobalQuestion from "./DailyGlobalQuestion";
 import CountryOfDay from "./CountryOfDay";
+import PushNotificationSetup from "./PushNotificationSetup";
 import { supabase } from "./supabaseClient";
 
 function App() {
+  const isRecoveryUrl =
+    window.location.hash.includes("type=recovery") ||
+    window.location.search.includes("reset-password=true") ||
+    window.location.search.includes("code=");
+
   const [checkingSession, setCheckingSession] = useState(true);
+  const [session, setSession] = useState(null);
 
-  const [showAuth, setShowAuth] = useState(() => {
-    return (
-      window.location.hash.includes("type=recovery") ||
-      window.location.search.includes("reset-password=true") ||
-      window.location.search.includes("code=")
-    );
-  });
-
+  const [showAuth, setShowAuth] = useState(isRecoveryUrl);
   const [authMode, setAuthMode] = useState("login");
+
   const [showDiscover, setShowDiscover] = useState(false);
+  const [showChats, setShowChats] = useState(false);
   const [showRequests, setShowRequests] = useState(false);
   const [showDailyQuestion, setShowDailyQuestion] = useState(false);
   const [showCountryOfDay, setShowCountryOfDay] = useState(false);
 
-  // Restore login session without hiding the original homepage.
   useEffect(() => {
     let active = true;
 
-    async function restoreSession() {
-      const { data, error } = await supabase.auth.getSession();
-
-      if (!active) return;
-
-      if (error) {
-        console.error("Session restore error:", error);
-      }
-
-      // Keep homepage visible even when the user is already logged in.
-      setCheckingSession(false);
-    }
-
-    restoreSession();
-
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((event, session) => {
+    } = supabase.auth.onAuthStateChange((event, newSession) => {
       if (!active) return;
 
-      if (event === "SIGNED_IN" && session) {
-        // After login, return to the original homepage.
-        setShowAuth(false);
+      if (
+        event === "SIGNED_IN" ||
+        event === "TOKEN_REFRESHED" ||
+        event === "USER_UPDATED"
+      ) {
+        setSession(newSession);
+
+        if (event === "SIGNED_IN" && newSession && !isRecoveryUrl) {
+          setShowAuth(false);
+          setShowDiscover(false);
+          setShowChats(false);
+          setShowRequests(false);
+          setShowDailyQuestion(false);
+          setShowCountryOfDay(false);
+
+          window.history.replaceState(
+            {},
+            document.title,
+            window.location.pathname
+          );
+        }
+      }
+
+      if (event === "PASSWORD_RECOVERY") {
+        setShowAuth(true);
         setShowDiscover(false);
+        setShowChats(false);
         setShowRequests(false);
         setShowDailyQuestion(false);
         setShowCountryOfDay(false);
-
-        window.history.replaceState(
-          {},
-          document.title,
-          window.location.pathname
-        );
       }
 
       if (event === "SIGNED_OUT") {
+        setSession(null);
         setShowAuth(false);
         setShowDiscover(false);
+        setShowChats(false);
         setShowRequests(false);
         setShowDailyQuestion(false);
         setShowCountryOfDay(false);
       }
     });
+
+    async function restoreSession() {
+      try {
+        const { data, error } = await supabase.auth.getSession();
+
+        if (!active) return;
+
+        if (error) {
+          console.error("Session restore error:", error);
+        }
+
+        setSession(data?.session || null);
+      } catch (error) {
+        console.error("Session restore error:", error);
+      } finally {
+        if (active) {
+          setCheckingSession(false);
+        }
+      }
+    }
+
+    restoreSession();
 
     return () => {
       active = false;
@@ -84,17 +112,28 @@ function App() {
     setShowAuth(true);
   };
 
+  const openLogin = () => {
+    setAuthMode("login");
+    setShowAuth(true);
+  };
+
+  const openDiscover = () => {
+    setShowChats(false);
+    setShowRequests(false);
+    setShowDailyQuestion(false);
+    setShowCountryOfDay(false);
+    setShowDiscover(true);
+  };
+
+  const openChats = () => {
+    setShowDiscover(false);
+    setShowRequests(false);
+    setShowDailyQuestion(false);
+    setShowCountryOfDay(false);
+    setShowChats(true);
+  };
+
   const interests = [
-    {
-      icon: "🎓",
-      name: "Students",
-      count: "Connect with students worldwide",
-    },
-    {
-      icon: "💻",
-      name: "Coders",
-      count: "Connect with coders worldwide",
-    },
     {
       icon: "🎮",
       name: "Gamers",
@@ -145,6 +184,10 @@ function App() {
     );
   }
 
+  if (showChats) {
+    return <Chats onBack={() => setShowChats(false)} />;
+  }
+
   if (showCountryOfDay) {
     return (
       <CountryOfDay
@@ -177,7 +220,11 @@ function App() {
     <div className="app">
       <nav className="navbar">
         <a className="logo" href="#">
-          <img className="logo-mark" src="/globetalk-logo.jpeg" alt="GlobeTalk AI" />
+          <img
+            className="logo-mark"
+            src="/globetalk-logo.jpeg"
+            alt="GlobeTalk AI"
+          />
           GlobeTalk<span>.</span>
         </a>
 
@@ -186,10 +233,7 @@ function App() {
           <a href="#how">How it works</a>
           <a href="#founding-explorer">Founders</a>
 
-          <button
-            className="login-btn"
-            onClick={() => setShowDiscover(true)}
-          >
+          <button className="login-btn" onClick={openDiscover}>
             Connect World
           </button>
 
@@ -216,25 +260,27 @@ function App() {
         </div>
 
         <div className="nav-actions">
-          <button
-            className="login-btn"
-            onClick={() => {
-              setAuthMode("login");
-              setShowAuth(true);
-            }}
-          >
-            Log in
-          </button>
+          <PushNotificationSetup />
 
-          <button className="signup-btn" onClick={openSignup}>
-            Sign up free
-          </button>
+          {!session ? (
+            <>
+              <button className="login-btn" onClick={openLogin}>
+                Log in
+              </button>
+
+              <button className="signup-btn" onClick={openSignup}>
+                Sign up free
+              </button>
+            </>
+          ) : (
+            <button className="login-btn" onClick={openDiscover}>
+              Open GlobeTalk →
+            </button>
+          )}
         </div>
       </nav>
 
       <main>
-        {/* HERO SECTION */}
-
         <section className="hero">
           <div className="hero-content">
             <div className="announcement">
@@ -248,7 +294,7 @@ function App() {
             </h1>
 
             <p className="hero-description">
-              Connect with students, gamers and coders worldwide.
+              Connect with gamers worldwide.
               <br />
               Write in your language. They read in theirs.
             </p>
@@ -305,7 +351,59 @@ function App() {
           </div>
         </section>
 
-        {/* COUNTRY OF THE DAY HOMEPAGE PREVIEW */}
+        <section className="home-actions-section">
+          <div className="section-heading">
+            <span className="eyebrow">YOUR WORLD STARTS HERE</span>
+            <h2>What would you like to do?</h2>
+            <p>Meet people, make friends and explore the world.</p>
+          </div>
+
+          <div className="home-actions-grid">
+            <button
+              className="home-action-card"
+              onClick={openDiscover}
+            >
+              <span className="home-action-icon">🌍</span>
+              <h3>Find Friends</h3>
+              <p>Meet gaming friends worldwide.</p>
+              <span className="home-action-arrow">Explore →</span>
+            </button>
+
+            <button
+              className="home-action-card"
+              onClick={openChats}
+            >
+              <span className="home-action-icon">💬</span>
+              <h3>Start Chatting</h3>
+              <p>Open your conversations with friends.</p>
+              <span className="home-action-arrow">Open Chats →</span>
+            </button>
+
+            <button
+              className="home-action-card"
+              onClick={openDiscover}
+            >
+              <span className="home-action-icon">🗣️</span>
+              <h3>Learn Languages</h3>
+              <p>Connect with people who speak other languages.</p>
+              <span className="home-action-arrow">Explore →</span>
+            </button>
+
+            <button
+              className="home-action-card"
+              onClick={() => setShowCountryOfDay(true)}
+            >
+              <span className="home-action-icon">🧭</span>
+              <h3>Explore the World</h3>
+              <p>Discover countries, cultures and traditions.</p>
+              <span className="home-action-arrow">Discover →</span>
+            </button>
+          </div>
+
+          <p className="home-actions-note">
+            🎮 Gamers · Free Fire Global Community
+          </p>
+        </section>
 
         <section className="home-country-section">
           <div className="home-country-content">
@@ -334,8 +432,6 @@ function App() {
             <strong>A world of discovery.</strong>
           </div>
         </section>
-
-        {/* AI TRANSLATION DEMO */}
 
         <section className="translation-demo" id="how">
           <div className="demo-heading">
@@ -393,8 +489,6 @@ function App() {
           </div>
         </section>
 
-        {/* FOUNDING EXPLORER PROGRAM */}
-
         <section className="founder-section" id="founding-explorer">
           <div className="founder-heading">
             <span className="eyebrow">BE PART OF HISTORY</span>
@@ -448,8 +542,6 @@ function App() {
             </div>
           </div>
 
-          {/* HALL OF FAME */}
-
           <div className="hall-section">
             <div className="hall-heading">
               <span className="eyebrow">CELEBRATING OUR PIONEERS</span>
@@ -474,8 +566,6 @@ function App() {
               </button>
             </div>
           </div>
-
-          {/* GLOBAL CHALLENGE */}
 
           <div className="founder-challenge">
             <div className="challenge-icon">🔥</div>
@@ -512,15 +602,12 @@ function App() {
           </div>
         </section>
 
-        {/* DISCOVER */}
-
         <section className="discover" id="discover">
           <div className="section-heading">
             <span className="eyebrow">YOUR WORLD AWAITS</span>
             <h2>Find your people.</h2>
             <p>
-              Connect with students, gamers and coders from around
-              the world.
+              Connect with gamers from around the world.
             </p>
           </div>
 
@@ -536,16 +623,11 @@ function App() {
           </div>
 
           <div style={{ textAlign: "center", marginTop: "30px" }}>
-            <button
-              className="primary-btn"
-              onClick={() => setShowDiscover(true)}
-            >
+            <button className="primary-btn" onClick={openDiscover}>
               Explore Connect World →
             </button>
           </div>
         </section>
-
-        {/* HOW IT WORKS */}
 
         <section className="how-section">
           <span className="eyebrow">SIMPLE BY DESIGN</span>
@@ -556,8 +638,6 @@ function App() {
           </p>
         </section>
 
-        {/* SUPABASE CONNECTION TEST */}
-
         <section style={{ padding: "30px 20px", textAlign: "center" }}>
           <SupabaseTest />
         </section>
@@ -565,7 +645,11 @@ function App() {
 
       <footer>
         <a className="logo" href="#">
-          <img className="logo-mark" src="/globetalk-logo.jpeg" alt="GlobeTalk AI" />
+          <img
+            className="logo-mark"
+            src="/globetalk-logo.jpeg"
+            alt="GlobeTalk AI"
+          />
           GlobeTalk<span>.</span>
         </a>
         <p>GlobeTalk · Connect Without Limits</p>
