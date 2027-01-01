@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "./supabaseClient";
 import Chat from "./Chat";
-import "./Chats.css";
+import "./chats.css";
 
 function Chats({ onBack }) {
   const [friends, setFriends] = useState([]);
