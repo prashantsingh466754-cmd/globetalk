@@ -290,6 +290,38 @@ function Discover() {
       </header>
 
       <main className="discover-main">
+
+        {viewMode === "interests" && (
+          <section className="freefire-banner">
+            <img
+              src="/free-fire-community.png"
+              alt="GlobeTalk Free Fire Global Community"
+            />
+
+            <div className="freefire-banner-overlay">
+              <span className="freefire-label">
+                GLOBETALK GAMING COMMUNITY
+              </span>
+
+              <h1>FREE FIRE</h1>
+
+              <h2>Global Community</h2>
+
+              <p>
+                Find your squad. Meet gamers. Connect worldwide.
+              </p>
+
+              <button
+                onClick={loadProfiles}
+                className="freefire-explore-button"
+              >
+                Explore Free Fire Players
+                <span> →</span>
+              </button>
+            </div>
+          </section>
+        )}
+
         <div className="discover-heading">
           <p className="discover-eyebrow">
             YOUR WORLD AWAITS
@@ -326,6 +358,20 @@ function Discover() {
             🌍 Language Exchange
           </button>
         </div>
+
+        {viewMode === "interests" && (
+          <section className="gaming-community-intro">
+            <div>
+              <span>🌎 WORLDWIDE GAMING</span>
+              <h2>One Community. Players Around the World.</h2>
+              <p>
+                Connect with gamers, discover new friends and
+                build your international gaming squad.
+              </p>
+            </div>
+            <div className="gaming-community-icon">🎮</div>
+          </section>
+        )}
 
         {viewMode === "language" && (
           <div className="discover-empty">
@@ -436,4 +482,4 @@ function Discover() {
   );
 }
 
-export default Discover; 
+export default Discover;
